@@ -1,0 +1,1140 @@
+﻿<!DOCTYPE html>
+
+<html class="scroll-smooth" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>PawPal | Modern Pet Care</title>
+    <meta content="Modern healthcare and lifestyle platform for pet parents." name="description" />
+    <!-- Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300..700&amp;family=Nunito+Sans:ital,opsz,wght@0,6..12,200..1000;1,6..12,200..1000&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Icons -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <!-- Theme Config -->
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#5dd9d0",
+                        "inverse-primary": "#5dd9d0",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "on-tertiary-container": "#783901",
+                        "surface-tint": "#006a65",
+                        "secondary": "#735c00",
+                        "surface-container": "#edeeef",
+                        "surface-dim": "#d9dadb",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#241a00",
+                        "secondary-container": "#fcd664",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#914c16",
+                        "on-error": "#ffffff",
+                        "primary-container": "#4ecdc4",
+                        "tertiary-container": "#ffa568",
+                        "on-surface-variant": "#3d4948",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#7cf6ec",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-fixed": "#311300",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffe088",
+                        "background": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-primary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-fixed": "#00201e",
+                        "secondary-fixed-dim": "#e7c353",
+                        "outline-variant": "#bcc9c7",
+                        "outline": "#6c7a78",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#ffdbc7",
+                        "primary": "#006a65",
+                        "on-primary-container": "#00544f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "body-sm": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-lg": ["Quicksand"],
+                        "label-caps": ["Nunito Sans"],
+                        "headline-sm": ["Quicksand"],
+                        "label-bold": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            display: inline-block;
+            vertical-align: middle;
+        }
+
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            grid-template-rows: repeat(2, 200px);
+            gap: 24px;
+        }
+
+        .no-scrollbar::-webkit-scrollbar {
+            display: none;
+        }
+
+        .no-scrollbar {
+            -ms-overflow-style: none;
+            scrollbar-width: none;
+        }
+
+        .hero-gradient {
+        }
+    </style>
+</head>
+
+<body
+    class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+    <!-- TopNavBar -->
+    <div class="lm-nav-root">
+      <nav id="lmNavbar">
+        <a href="index.html" class="logo">
+          <span class="logo-dot"></span>
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1; margin-right: -4px;">pets</span>
+          PawPal
+        </a>
+
+        <ul class="links" id="lmLinks">
+          <span class="pill-indicator" id="lmPillIndicator"></span>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="booking.html" data-page="booking.html">Booking</a></li>
+          <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+          <li><a href="membership.html" data-page="membership.html">Membership</a></li>
+          <li><a href="guide.html" data-page="guide.html">Guide</a></li>
+        </ul>
+
+        <div class="actions">
+          <button onclick="window.location.href='membership.html'" class="btn-cta">Join Now</button>
+          <button class="burger" id="lmBurger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="lmMobileMenu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="guide.html">Guide</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+    <main>
+        <!-- Hero Section -->
+        <section class="relative min-h-[819px] flex items-center overflow-hidden hero-gradient">
+
+            <div
+                class="max-w-container-max mx-auto px-margin-mobile md:px-xl w-full grid md:grid-cols-2 gap-lg items-center">
+                <div class="space-y-md animate-fade-in">
+                    <span
+                        class="inline-block px-sm py-xs bg-secondary-container text-on-secondary-container rounded-full font-label-caps uppercase tracking-widest">Innovation
+                        for Pets</span>
+                    <h1
+                        class="font-headline-lg-mobile md:font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface leading-tight">
+                        Modern Care for Your <br />
+                        <span class="text-primary italic">Modern Pet.</span>
+                    </h1>
+                    <p class="text-body-lg text-on-surface-variant max-w-lg">
+                        The all-in-one health and lifestyle platform designed for the digital pet parent. From AI-driven
+                        health tracking to instant vet bookings.
+                    </p>
+                    <div class="flex flex-wrap gap-base pt-base">
+                        <button
+                            class="bg-primary text-on-primary px-lg py-sm rounded-full font-label-bold shadow-lg shadow-primary/20 hover:-translate-y-1 transition-all">Get
+                            Started</button>
+                        <button onclick="window.location.href='booking.html'"
+                            class="bg-surface border-2 border-primary text-primary px-lg py-sm rounded-full font-label-bold hover:bg-primary/5 transition-all">Get
+                            Care</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- Quick Actions -->
+        <section class="py-lg max-w-container-max mx-auto px-margin-mobile md:px-xl -mt-20 relative z-10">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+                <div class="bg-surface p-md rounded-xl shadow-md border border-outline-variant hover:shadow-xl hover:-translate-y-1 transition-all group cursor-pointer"
+                    onclick="window.location.href='booking.html'">
+                    <div
+                        class="w-12 h-12 bg-primary-container/30 text-primary rounded-lg flex items-center justify-center mb-sm group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">medical_services</span>
+                    </div>
+                    <h3 class="font-headline-sm text-on-surface mb-xs">Book a Vet</h3>
+                    <p class="text-body-sm text-on-surface-variant">Top-rated clinics at your fingertips.</p>
+                </div>
+                <div class="bg-surface p-md rounded-xl shadow-md border border-outline-variant hover:shadow-xl hover:-translate-y-1 transition-all group cursor-pointer"
+                    onclick="window.location.href='booking.html'">
+                    <div
+                        class="w-12 h-12 bg-tertiary-container/30 text-tertiary rounded-lg flex items-center justify-center mb-sm group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">location_on</span>
+                    </div>
+                    <h3 class="font-headline-sm text-on-surface mb-xs">Find Clinic</h3>
+                    <p class="text-body-sm text-on-surface-variant">Discover clinics in your neighborhood.</p>
+                </div>
+                <div class="bg-surface p-md rounded-xl shadow-md border border-outline-variant hover:shadow-xl hover:-translate-y-1 transition-all group cursor-pointer"
+                    onclick="window.location.href='membership.html'">
+                    <div
+                        class="w-12 h-12 bg-primary-fixed/30 text-on-primary-fixed-variant rounded-lg flex items-center justify-center mb-sm group-hover:scale-110 transition-transform">
+                        <span class="material-symbols-outlined"
+                            style="font-variation-settings: 'FILL' 1;">card_membership</span>
+                    </div>
+                    <h3 class="font-headline-sm text-on-surface mb-xs">Membership</h3>
+                    <p class="text-body-sm text-on-surface-variant">Exclusive perks and savings for pets.</p>
+                </div>
+            </div>
+        </section>
+        <!-- Services Section -->
+        <section class="py-xl bg-surface-container-low">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-xl">
+                <div class="flex flex-col md:flex-row justify-between items-end mb-lg gap-md">
+                    <div class="max-w-xl">
+                        <h2 class="font-headline-lg text-on-surface mb-base">Essential Paw-Services</h2>
+                        <p class="text-body-md text-on-surface-variant">Everything your best friend needs to stay
+                            healthy, happy, and well-groomed. Delivered with love and professional care.</p>
+                    </div>
+                    <button
+                        class="text-primary font-label-bold flex items-center gap-xs hover:gap-sm transition-all group">
+                        View All Services <span class="material-symbols-outlined">arrow_forward</span>
+                    </button>
+                </div>
+                <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-gutter">
+                    <!-- Service 1 -->
+                    <div class="bg-surface rounded-xl overflow-hidden shadow-sm group">
+                        <div class="h-48 relative">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A happy golden retriever sitting calmly while a professional pet sitter in a teal uniform pets its head in a sunlit living room. The style is warm, modern, and high-fidelity, emphasizing the bond between humans and pets in a bright environment."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuDbx5P6yAkXGFMBLaD-vRCRpsVZvi8AJGfCWk5ayP9dWISdNv4UHN2RCzgPy85Qq3f0s_ADFyJxYshe2i28kGfCKMkrhJnXSB0ZQkqGCUVTdILgyRyZ8Rv_uGwdGusRMe1v0TyK2mAZ1Iur0_itRrPDbdBQw_tZ-2Wz9UGcNnlyGvCRUb8FXa8a-_BOcK6gyHNIRFvpGW58xd7Ml59FGUdyv8i1WzoyE8OOGHHmLjWW0Zt6p2PVNdnY68YqK8OC6cML_80atje68O8Y" />
+                        </div>
+                        <div class="p-md">
+                            <h4 class="font-headline-sm text-on-surface mb-xs">Pet Sitting</h4>
+                            <p class="text-body-sm text-on-surface-variant mb-md">Certified sitters who treat your pet
+                                like their own family.</p>
+                            <a class="text-primary font-label-bold underline" href="#">Learn more</a>
+                        </div>
+                    </div>
+                    <!-- Service 2 -->
+                    <div class="bg-surface rounded-xl overflow-hidden shadow-sm group">
+                        <div class="h-48 relative">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A professional dog grooming station with a clean white poodle getting a gentle bath. The lighting is soft and clinical yet friendly, featuring pastel teal accents on the walls and premium chrome grooming tools."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuD5-JeqoaQthYzRkSLKsfdNBkfhYW_ZiJtBk8ENsf4tfvivIwYr7secfx2NRQ3fqr-tvAFI1v8Tmuw_Ps-MVQqJGA1EhkVg_egSnOjGOrzse42Wlu3nvJ-fdan4nPpUehPkofqOra5XaJdBbi80oa6OoE-iyhSoqic0YXU8Y-efOR8MsVOn_3F-MuBhhAaToGpicOVt53cQziGiQ_HtXJ0K63w0henU6M9LkAqLjGsrjWiK255kApgLOfvybkhfzqTeYALuzMqv_caK" />
+                        </div>
+                        <div class="p-md">
+                            <h4 class="font-headline-sm text-on-surface mb-xs">Grooming</h4>
+                            <p class="text-body-sm text-on-surface-variant mb-md">Professional styling and spa
+                                treatments for all breeds.</p>
+                            <a class="text-primary font-label-bold underline" href="#">Learn more</a>
+                        </div>
+                    </div>
+                    <!-- Service 3 -->
+                    <div class="bg-surface rounded-xl overflow-hidden shadow-sm group">
+                        <div class="h-48 relative">
+                            <img class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                                data-alt="A veterinarian in a white coat showing a vaccination vial to a kitten owner in a modern clinic. The background is a clean gray and teal palette, creating an atmosphere of professional medical trust and warmth."
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuBJ-IZ4cw0hqv6hAJEXGsPRxoufHW-ep1uwo_Gf3Kj2e1v64tvsD7ru2q_7is0mU1P6jxL_ko8E8uNN8wjgNSmGJAXZOoPm0ceOWcOpeEUplmczbeO0vJ4wn8TQHUh6Trlq8mjNTpYt92mwkuWfHoKdBbnVV-GVmHw0XtrOhaWtK5Qd9IIKZG77GZiNn6q653mY2EWk4sJpI2HFSkKjLMF4Jo9k_vWiP5ZUwY6iOztVOMAJGMGadBKzt-owxhsZLJatn20jYTYtIL6l" />
+                        </div>
+                        <div class="p-md">
+                            <h4 class="font-headline-sm text-on-surface mb-xs">Vaccinations</h4>
+                            <p class="text-body-sm text-on-surface-variant mb-md">Keep up with essential health markers
+                                and immunization schedules.</p>
+                            <a class="text-primary font-label-bold underline" href="#">Learn more</a>
+                        </div>
+                    </div>
+        </section>
+        <!-- Featured Clinics (Gujarat) -->
+        <section class="py-xl">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-xl">
+                <div class="flex items-center gap-sm mb-lg">
+                    <span class="material-symbols-outlined text-primary text-3xl">location_city</span>
+                    <h2 class="font-headline-lg text-on-surface">Top Rated Clinics in <span
+                            class="text-primary">Gujarat</span></h2>
+                </div>
+                <div
+                    class="flex gap-gutter overflow-x-auto no-scrollbar pb-md -mx-margin-mobile px-margin-mobile md:mx-0 md:px-0">
+                    <!-- Clinic 1 -->
+                    <div
+                        class="flex-none w-[300px] bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-all">
+                        <img class="w-full h-40 object-cover rounded-t-xl"
+                            data-alt="A modern exterior of a veterinary clinic in Ahmedabad, Gujarat, featuring large glass windows, clean white walls, and a friendly sign with a paw logo. The style is professional, sleek, and high-end."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDvLFjwTbbBGHEvMitpzObWeTDyanCSAo7FJZx8MZAZRyrlBiTuE05Ok2F18k8PcIRdNG6GuahBzmnLLttmpEUbRVQ74OodKqbBOQaBip7CXmCYt_-q21oM0Np9joYZW5VbUSURPaZjsVLOGqh1Vwp-G0aCMQBEGMpjLcKn0gCU7Bo5itMzpvx32OtypCTTEKoY_wFD7eG7vov-4CweOoDIFeY96_u1kTqibVV2Y8J15pDZ6SmlQyoPaK9A92gvrtP_WEG3hHf9K68S" />
+                        <div class="p-md">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h4 class="font-headline-sm text-on-surface">Ahmedabad Pet Hospital</h4>
+                                <div
+                                    class="flex items-center gap-xs bg-secondary-container px-xs rounded text-on-secondary-container text-xs font-bold">
+                                    <span class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                                </div>
+                            </div>
+                            <p class="text-body-sm text-on-surface-variant mb-base flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Satellite, Ahmedabad
+                            </p>
+                            <div class="flex items-center justify-between mt-md">
+                                <span
+                                    class="text-xs font-label-caps text-primary bg-primary-container/20 px-sm py-1 rounded-full">Next:
+                                    2:30 PM Today</span>
+                                <button
+                                    class="bg-primary text-on-primary px-base py-1 rounded-full text-xs font-label-bold">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Clinic 2 -->
+                    <div
+                        class="flex-none w-[300px] bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-all">
+                        <img class="w-full h-40 object-cover rounded-t-xl"
+                            data-alt="The reception area of a bright, pet-friendly clinic in Surat with wood accents, a playful yellow counter, and happy pet posters. The atmosphere is inviting and extremely clean."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBNbunYsaed0sFw4FfJZjIfqjufMUH8fXVhlvFC5D0Z5j6zVAGZ44PDf0ow0llMEsxM_6_i2dUg4kqA2VO7KTv5RhanExT8HQzar4o_dn7WzrJIl6D4jFNSzdInPiSWU-JGEbwM1Bk0xUDAYglTJxbCOJFPznpi5_ERaqxQ1szlb55ykrxAx0u7NvacVcgHpXrmNO1Hi5XYwPNRPDP1UcbNWYFufyfJ9dQwhskdYLsjQMVFtH-LFNIXw6AeaMLeLKeyYVspTsiPH5Yb" />
+                        <div class="p-md">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h4 class="font-headline-sm text-on-surface">Surat Vets &amp; Care</h4>
+                                <div
+                                    class="flex items-center gap-xs bg-secondary-container px-xs rounded text-on-secondary-container text-xs font-bold">
+                                    <span class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span> 4.7
+                                </div>
+                            </div>
+                            <p class="text-body-sm text-on-surface-variant mb-base flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Adajan, Surat
+                            </p>
+                            <div class="flex items-center justify-between mt-md">
+                                <span
+                                    class="text-xs font-label-caps text-secondary bg-secondary-container/20 px-sm py-1 rounded-full">Next:
+                                    4:00 PM Today</span>
+                                <button
+                                    class="bg-primary text-on-primary px-base py-1 rounded-full text-xs font-label-bold">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Clinic 3 -->
+                    <div
+                        class="flex-none w-[300px] bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-all">
+                        <img class="w-full h-40 object-cover rounded-t-xl"
+                            data-alt="A specialized feline-focused veterinary clinic in Rajkot, Gujarat, featuring calming blue and white interiors with cat-friendly climbing structures in the waiting room. Premium and modern."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuAEUYZvuG87tfjUWsSQEEFdnA5GmqgV5-QbSUxPqqGWU8HI7phNjrgyQY0XbwHMllFXL8o4xwWCCRXrw5nyVL965mwSkBths8pAtOO88UZEuRPyjFyJBwS9qbxCzB6zoZwAu9xzh0s3aSDuUfbyvE6DuyrfQcp1h2_Ps4-vWUqkqin5nsnNlDfxM6oQyNDNC40v4t-Mv7O0rRgyXXGRpNJ_ZO7e2mq7Oek9iZwPIFSk-NnRdb6eMObG1evig7lIUGhjYkgEst_z8NiL" />
+                        <div class="p-md">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h4 class="font-headline-sm text-on-surface">Rajkot Pet Wellness</h4>
+                                <div
+                                    class="flex items-center gap-xs bg-secondary-container px-xs rounded text-on-secondary-container text-xs font-bold">
+                                    <span class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span> 4.8
+                                </div>
+                            </div>
+                            <p class="text-body-sm text-on-surface-variant mb-base flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Kalavad Road, Rajkot
+                            </p>
+                            <div class="flex items-center justify-between mt-md">
+                                <span
+                                    class="text-xs font-label-caps text-primary bg-primary-container/20 px-sm py-1 rounded-full">Next:
+                                    11:00 AM Tomorrow</span>
+                                <button
+                                    class="bg-primary text-on-primary px-base py-1 rounded-full text-xs font-label-bold">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                    <!-- Clinic 4 -->
+                    <div
+                        class="flex-none w-[300px] bg-surface rounded-xl border border-outline-variant shadow-sm hover:shadow-md transition-all">
+                        <img class="w-full h-40 object-cover rounded-t-xl"
+                            data-alt="A modern multi-specialty vet hospital in Vadodara, featuring high-tech diagnostic equipment visible through glass partitions and a spacious, sun-drenched lobby. Warm wood tones mixed with clinical whites."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuDgqFCrxhdtDafFZ3dW2nWgDIyG1m7tYBlZTz9NPLLZ1YjuHNRXnvZro_DJBBpcPKGoE4nb76Q9MpdKVXGPWXomtajI68ToTu4cALLSewM3CZ2XCo9J25gGsZD1K6ccRjwBWMIsOa_OQ6vLLA3YskkAH0o1CbVdd4f6XzJ962rEWgIhhg8PqWCpJynjiBwO_u6xLGBRxAHREKR9ZN8MqDa_XXlnb_ArNyW3Z2JdvWPp2J9QtaiDObrlEGaSdCgEpdrjuqi22jLlXwB1" />
+                        <div class="p-md">
+                            <div class="flex justify-between items-start mb-xs">
+                                <h4 class="font-headline-sm text-on-surface">Vadodara Animal Clinic</h4>
+                                <div
+                                    class="flex items-center gap-xs bg-secondary-container px-xs rounded text-on-secondary-container text-xs font-bold">
+                                    <span class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span> 4.9
+                                </div>
+                            </div>
+                            <p class="text-body-sm text-on-surface-variant mb-base flex items-center gap-xs">
+                                <span class="material-symbols-outlined text-sm">location_on</span> Sayajigunj, Vadodara
+                            </p>
+                            <div class="flex items-center justify-between mt-md">
+                                <span
+                                    class="text-xs font-label-caps text-primary bg-primary-container/20 px-sm py-1 rounded-full">Next:
+                                    1:30 PM Today</span>
+                                <button
+                                    class="bg-primary text-on-primary px-base py-1 rounded-full text-xs font-label-bold">Book</button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Community & Reviews (Masonry style) -->
+        <section class="py-xl">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-xl">
+                <div class="text-center mb-xl">
+                    <h2 class="font-headline-lg text-on-surface mb-base">Loved by Pets, Trusted by Parents</h2>
+                    <p class="text-body-lg text-on-surface-variant max-w-2xl mx-auto">Join a community of 50,000+ happy
+                        pet parents across the country.</p>
+                </div>
+                <div class="columns-1 sm:columns-2 lg:columns-3 gap-gutter space-y-gutter">
+                    <!-- Review 1 -->
+                    <div
+                        class="break-inside-avoid bg-surface p-md rounded-2xl shadow-sm border border-outline-variant hover:shadow-lg transition-shadow">
+                        <div class="flex gap-base items-center mb-md">
+                            <div
+                                class="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary ring-2 ring-secondary/20">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="A profile photo of a happy young woman with a black labrador. Modern portrait, warm lighting, blurred park background."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuCpppp-HdzX9pFygWArU48eR5I6XhKiFz-u9oROAleqDcmnTBdO_8Q33zlWX16hF01izYUBbKXtQvIGP98dSBGIuzj4M3wnYkxhA-Rk4qfRl4KhxlBKBFvJLWIx5qKGmJ7Ehy8JF_jCy4GIQC_rm8IUV2eZPVa81A7JvN8MugWubrfKX59Z7yzLtnz4pzwFsmTotl1wUHkLM4Ib6Q5AnB8_6InTaw2_jCcCHsTGIreYgn50UcSZQVnyABB4XEVWZnM4m6RZZdK-ZIkA" />
+                            </div>
+                            <div>
+                                <h4 class="font-label-bold text-on-surface">Priya Sharma</h4>
+                                <div class="flex text-secondary-fixed-dim"><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span></div>
+                            </div>
+                        </div>
+                        <p class="text-body-md italic">"PawPal has been a lifesaver. The AI assistant correctly
+                            identified a rash on my Lab, and I was able to book a vet within 10 minutes. Truly modern
+                            care!"</p>
+                    </div>
+                    <!-- Photo Card -->
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md group relative">
+                        <img class="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            data-alt="A vibrant, high-quality photograph of a playful ginger cat jumping in a brightly lit, modern living room with teal furniture. The mood is joyful and energetic."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuBQ3L1AEB36BjwLa9dMZ8tadDlNwVZ_JF0iH-H11TMk6Jpc383u4cqs82MzTogURLVJVDWAVAojdckcQ2-XHLGdin5NkoX8WN_SdcTV3UhK4iUtftxtX6O_gpok9FgKeUUXGysVk9rgcfB7d1watuB8ABQJGs7aBSkUOlOcvJV9hh2iKymaRIQu8JtdPeakrCc5l90MVDop8YvxV93nTjBdwpABpM_KvdQrL4GnJ-IN87MUKEL4GRo3-4CBfB8WQ6qdWeNX4tXbXXye" />
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-md bg-gradient-to-t from-black/60 to-transparent text-white">
+                            <span class="text-xs font-label-caps">Milo, Ahmedabad</span>
+                        </div>
+                    </div>
+                    <!-- Review 2 -->
+                    <div
+                        class="break-inside-avoid bg-surface p-md rounded-2xl shadow-sm border border-outline-variant hover:shadow-lg transition-shadow">
+                        <div class="flex gap-base items-center mb-md">
+                            <div class="w-12 h-12 rounded-full overflow-hidden border-2 border-secondary">
+                                <img class="w-full h-full object-cover"
+                                    data-alt="A profile picture of a middle-aged man smiling with his pug. Soft home lighting, professional headshot style."
+                                    src="https://lh3.googleusercontent.com/aida-public/AB6AXuAysQPKHcEUgXwXbkzuDyEh2rGGeVJ1_L9YycSLncpaMi99iGZXKO0ucjeL77XsnniZ6VNCwJYY5d_Lgd3ZMF6aLa0z_VSbRVXcFFH_5TRIrfJlhhaxgIHQ-6sjdEY8S8iGacISJ9U9ZkBoeNXa2Hi4PwnC5pc44-0PCBPeQm4AtGPw9sGIAsSK5XsNa42FR9ZUCAuPU4PXZoLI9XIv8MxNdOSX2bD99xZYo4apZO-mys-2IJABrXBidq22Rx6KVq4o5VAn15VWnjOm" />
+                            </div>
+                            <div>
+                                <h4 class="font-label-bold text-on-surface">Rajesh Varma</h4>
+                                <div class="flex text-secondary-fixed-dim"><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span><span
+                                        class="material-symbols-outlined text-sm"
+                                        style="font-variation-settings: 'FILL' 1;">star</span></div>
+                            </div>
+                        </div>
+                        <p class="text-body-md italic">"The membership perks are incredible. The groomers they partner
+                            with in Rajkot are absolute professionals."</p>
+                    </div>
+                    <!-- Photo Card 2 -->
+                    <div class="break-inside-avoid rounded-2xl overflow-hidden shadow-md group relative">
+                        <img class="w-full object-cover group-hover:scale-105 transition-transform duration-700"
+                            data-alt="Close up photography of two small puppies sleeping together on a high-end, woven cream rug in a sun-drenched sunroom. Soft shadows and warm tones create a sense of comfort and serenity."
+                            src="https://lh3.googleusercontent.com/aida-public/AB6AXuA78fR3oNhyYuH63J3RCGHnH2Yt52pi7voot2U6vh3fsT7Xid0gkqgyGHeND3lN-aebrFzoolRPBVC6VIgDivTZTJoyzT0VJK63CWzsK4LwG84E2sIW26XPzYHIBi7aGIM-3EPY7_7qUrqGmHbmTemgxKR4b0KOg0qr34sPEfGTRfpYg8JGF3Kpx6_VSd2XhVF6IIQ7-3cYJ3VaQP7bDrwYhF_4DpHJiRxiEwDgsdRREocT_esQz2WdJl8Np8QhaRiBVb3c2lzUfiUr" />
+                        <div
+                            class="absolute bottom-0 left-0 right-0 p-md bg-gradient-to-t from-black/60 to-transparent text-white">
+                            <span class="text-xs font-label-caps">Luna &amp; Star, Surat</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+        <!-- About Us & Mission -->
+        <section class="py-xl bg-surface-container-low border-y border-outline-variant">
+            <div class="max-w-container-max mx-auto px-margin-mobile md:px-xl text-center">
+                <div class="max-w-3xl mx-auto space-y-md">
+                    <span class="material-symbols-outlined text-primary text-4xl">volunteer_activism</span>
+                    <h2 class="font-headline-lg text-on-surface">Our Heart &amp; Mission</h2>
+                    <p class="text-body-lg text-on-surface-variant leading-relaxed">
+                        At PawPal, we believe that pet health shouldn't be stressful or outdated. Founded by a group of
+                        veterinarians and pet lovers, our mission is to leverage technology to build a world where every
+                        pet has instant access to world-class medical attention and lifestyle support.
+                    </p>
+                    <div class="flex justify-center gap-lg py-md">
+                        <div>
+                            <div class="text-headline-md font-bold text-primary">150+</div>
+                            <div class="text-label-caps text-on-surface-variant">Vets &amp; Clinics</div>
+                        </div>
+                        <div class="w-px h-full bg-outline-variant"></div>
+                        <div>
+                            <div class="text-headline-md font-bold text-primary">50k+</div>
+                            <div class="text-label-caps text-on-surface-variant">Active Pets</div>
+                        </div>
+                        <div class="w-px h-full bg-outline-variant"></div>
+                        <div>
+                            <div class="text-headline-md font-bold text-primary">1M+</div>
+                            <div class="text-label-caps text-on-surface-variant">Questions Answered</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+    <!-- Footer -->
+    <footer class="bg-surface-container dark:bg-surface-container-highest full-width rounded-t-xl mt-xl">
+        <div
+            class="w-full py-lg px-margin-mobile md:px-xl flex flex-col md:flex-row justify-between gap-gutter max-w-container-max mx-auto">
+            <div class="space-y-md md:max-w-xs">
+                <a class="font-headline-sm text-headline-sm font-bold text-primary" href="#">PawPal</a>
+                <p class="text-on-surface-variant text-body-sm">Redefining pet healthcare for the modern age.
+                    Accessible, affordable, and AI-powered.</p>
+                <div class="flex gap-base">
+                    <a class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-primary hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined text-sm">public</span></a>
+                    <a class="w-8 h-8 rounded-full bg-surface-container-low flex items-center justify-center text-on-surface hover:bg-primary hover:text-white transition-all"
+                        href="#"><span class="material-symbols-outlined text-sm">alternate_email</span></a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-lg">
+                <div class="space-y-sm">
+                    <h5 class="font-label-bold text-on-surface">Company</h5>
+                    <ul class="space-y-xs text-body-sm">
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">About Us</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">Careers</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">Privacy Policy</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">Terms of Service</a></li>
+                    </ul>
+                </div>
+                <div class="space-y-sm">
+                    <h5 class="font-label-bold text-on-surface">Support</h5>
+                    <ul class="space-y-xs text-body-sm">
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">Contact Us</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">FAQ</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all"
+                                href="#">Clinic Support</a></li>
+                        <li><a class="text-on-surface-variant hover:text-secondary underline transition-all" href="#">AI
+                                Help</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="md:max-w-xs space-y-md">
+                <h5 class="font-label-bold text-on-surface">Stay Pawsitive</h5>
+                <p class="text-body-sm text-on-surface-variant">Get the latest pet health tips and exclusive offers.</p>
+                <div class="flex bg-surface-container-low rounded-lg p-xs">
+                    <input class="bg-transparent border-none focus:ring-0 text-sm flex-grow"
+                        placeholder="email@example.com" type="email" />
+                    <button
+                        class="bg-primary text-on-primary px-base py-1 rounded-md text-xs font-label-bold">Subscribe</button>
+                </div>
+            </div>
+        </div>
+        <div
+            class="max-w-container-max mx-auto px-margin-mobile md:px-xl py-base border-t border-outline-variant text-center md:text-left">
+            <p class="text-on-surface-variant text-body-sm">© 2024 PawPal Care. All paws reserved.</p>
+        </div>
+    </footer>
+    <!-- Mobile Navigation Bar -->
+    <nav
+        class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 z-[60] flex justify-around items-center py-base px-sm">
+        <a href="index.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">home</span>
+            <span class="text-[10px] font-label-bold">Home</span>
+        </a>
+        <a href="booking.html"
+            class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">calendar_month</span>
+            <span class="text-[10px] font-label-bold">Booking</span>
+        </a>
+        <a href="membership.html"
+            class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">card_membership</span>
+            <span class="text-[10px] font-label-bold">Membership</span>
+        </a>
+        <a href="dashboard.html"
+            class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+            <span class="material-symbols-outlined">person</span>
+            <span class="text-[10px] font-label-bold">Profile</span>
+        </a>
+    </nav>
+
+    <!-- Interactive script for demo purposes -->
+    <script>
+        // Simple intersection observer for fade-in animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('opacity-100', 'translate-y-0');
+                    entry.target.classList.remove('opacity-0', 'translate-y-8');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section > div').forEach(el => {
+            el.classList.add('transition-all', 'duration-700', 'opacity-0', 'translate-y-8');
+            observer.observe(el);
+        });
+    </script>
+    <script>
+// Shared JavaScript for Kindred Paws Website Unification
+// Manages common states: theme (dark/light), membership plan, and appointments list.
+
+(function () {
+    // Synchronously inject all layout, FOUC-prevention, and navbar styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .material-symbols-outlined {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      body {
+        animation: lmFadeIn 0.3s ease-out forwards;
+      }
+      @keyframes lmFadeIn {
+        from { opacity: 0; transform: translateY(2px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .lm-nav-root {
+        --bg: #fbfaf6;
+        --bg-blur: rgba(251, 250, 246, 0.75);
+        --ink: #23221f;
+        --muted: #7a776d;
+        --accent: #ffe088;
+        --accent-soft: #fff3d1;
+        --line: #ece8de;
+        --pill: #f1efe6;
+        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .lm-nav-root * { box-sizing: border-box; }
+      .lm-nav-root nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: var(--bg-blur);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+      }
+      .lm-nav-root nav.scrolled {
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 24px rgba(35, 34, 31, 0.06);
+        padding: 10px 32px;
+      }
+      .lm-nav-root .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .lm-nav-root .logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: lm-pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes lm-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 224, 136, 0.6); }
+        50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(255, 224, 136, 0); }
+      }
+      .lm-nav-root .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 6px;
+        background: var(--pill);
+        border-radius: 999px;
+        isolation: isolate;
+      }
+      .lm-nav-root .links li { position: static; }
+      .lm-nav-root .links a {
+        position: relative;
+        display: inline-block;
+        padding: 9px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        z-index: 2;
+        transition: color 0.3s ease;
+      }
+      .lm-nav-root .links a:hover { color: var(--ink); }
+      .lm-nav-root .links a.active { color: var(--ink); }
+      .lm-nav-root .pill-indicator {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        height: calc(100% - 12px);
+        background: var(--accent);
+        border-radius: 999px;
+        z-index: 1;
+        transition: left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+        box-shadow: 0 4px 14px rgba(255, 224, 136, 0.4);
+      }
+      .lm-nav-root .actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .lm-nav-root .btn-cta {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+      .lm-nav-root .btn-cta:hover {
+        background: var(--accent);
+        color: var(--ink);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 224, 136, 0.45);
+      }
+      .lm-nav-root .btn-cta:active { transform: translateY(0) scale(0.98); }
+      .lm-nav-root .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .lm-nav-root .burger span {
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .lm-nav-root .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .lm-nav-root .burger.open span:nth-child(2) { opacity: 0; }
+      .lm-nav-root .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .lm-nav-root .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+      }
+      .lm-nav-root .mobile-menu.open { max-height: 320px; }
+      .lm-nav-root .mobile-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 12px 24px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lm-nav-root .mobile-menu li {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .lm-nav-root .mobile-menu.open li { opacity: 1; transform: translateY(0); }
+      .lm-nav-root .mobile-menu.open li:nth-child(1) { transition-delay: 0.05s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(2) { transition-delay: 0.1s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(3) { transition-delay: 0.15s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(4) { transition-delay: 0.2s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(5) { transition-delay: 0.25s; }
+      .lm-nav-root .mobile-menu a {
+        display: block;
+        padding: 12px 4px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        .lm-nav-root .links { display: none; }
+        .lm-nav-root .burger { display: flex; }
+        .lm-nav-root .mobile-menu { display: block; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // 1. Initial State Setup
+    const defaultAppointments = [
+        {
+            id: 'apt-1',
+            type: 'Grooming',
+            title: 'Full Spa Treatment',
+            provider: 'Sarah W.',
+            dateTime: 'Oct 24, 10:30 AM',
+            notes: 'Trimmed nails, coat de-shedded.',
+            date: 'Oct 24, 2026'
+        },
+        {
+            id: 'apt-2',
+            type: 'Checkup',
+            title: 'Dental Cleaning',
+            provider: 'Main Street Clinic',
+            dateTime: 'Nov 05, 02:00 PM',
+            notes: 'Routine cleaning and plaque removal.',
+            date: 'Nov 05, 2026'
+        }
+    ];
+
+    const defaultPastVisits = [
+        {
+            date: 'Sept 12, 2026',
+            type: 'vaccines',
+            service: 'Annual Vaccination',
+            provider: 'Dr. James Peterson',
+            notes: 'Excellent vitals, heart rate normal.',
+            hasReport: true
+        },
+        {
+            date: 'Aug 05, 2026',
+            type: 'content_cut',
+            service: 'Summer Grooming',
+            provider: 'Paws & Claws Spa',
+            notes: 'Trimmed nails, coat de-shedded.',
+            hasReport: false
+        },
+        {
+            date: 'May 21, 2026',
+            type: 'stethoscope',
+            service: 'Emergency Consultation',
+            provider: 'Night Owl ER',
+            notes: 'Mild upset stomach. Recovery fast.',
+            hasReport: true
+        }
+    ];
+
+    if (!localStorage.getItem('kp_appointments')) {
+        localStorage.setItem('kp_appointments', JSON.stringify(defaultAppointments));
+    }
+    if (!localStorage.getItem('kp_past_visits')) {
+        localStorage.setItem('kp_past_visits', JSON.stringify(defaultPastVisits));
+    }
+    if (!localStorage.getItem('kp_membership')) {
+        localStorage.setItem('kp_membership', 'Basic');
+    }
+    if (!localStorage.getItem('kp_savings')) {
+        localStorage.setItem('kp_savings', '120.00'); // Initial savings
+    }
+
+    // 2. Theme Management
+    function initTheme() {
+        const theme = 'light';
+        document.documentElement.className = theme;
+        updateThemeToggleIcons(theme);
+    }
+
+    function toggleTheme() {
+        const current = localStorage.getItem('kp_theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('kp_theme', next);
+        document.documentElement.className = next;
+        updateThemeToggleIcons(next);
+    }
+
+    function updateThemeToggleIcons(theme) {
+        const icons = document.querySelectorAll('[data-icon="settings"]');
+        icons.forEach(el => {
+            el.innerHTML = theme === 'light' ? 'dark_mode' : 'light_mode';
+            el.title = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+            el.style.cursor = 'pointer';
+        });
+    }
+
+
+    function injectNavbar() {
+        const nav = document.getElementById('lmNavbar');
+        if (!nav) return;
+        const links = document.querySelectorAll('#lmLinks a');
+        const pill = document.getElementById('lmPillIndicator');
+        const linksContainer = document.getElementById('lmLinks');
+        const burger = document.getElementById('lmBurger');
+        const mobileMenu = document.getElementById('lmMobileMenu');
+
+        function movePill(el) {
+            const containerRect = linksContainer.getBoundingClientRect();
+            const linkRect = el.getBoundingClientRect();
+            pill.style.left = (linkRect.left - containerRect.left) + 'px';
+            pill.style.width = linkRect.width + 'px';
+        }
+
+        function initPill() {
+            const path = window.location.pathname;
+            const pageName = path.split("/").pop() || 'index.html';
+
+            let active = null;
+            links.forEach(link => {
+                const page = link.getAttribute('data-page');
+                if (page === pageName || (pageName === '' && page === 'index.html')) {
+                    link.classList.add('active');
+                    active = link;
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            if (!active) return;
+            pill.style.transition = 'none';
+            movePill(active);
+            requestAnimationFrame(() => {
+                pill.style.transition = 'left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1)';
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        window.addEventListener('resize', initPill);
+        initPill();
+    }
+
+    // Bind events on load
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        injectNavbar();
+
+        // Fade in material icons once fonts are downloaded to prevent unstyled text flashes
+        const icons = document.querySelectorAll('.material-symbols-outlined');
+        if (document.fonts) {
+            document.fonts.ready.then(() => {
+                icons.forEach(el => el.style.opacity = '1');
+            });
+        } else {
+            icons.forEach(el => el.style.opacity = '1');
+        }
+
+        const settingsIcons = document.querySelectorAll('[data-icon="settings"]');
+        settingsIcons.forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleTheme();
+            });
+        });
+
+        // 3. Mobile Hamburger Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuDrawer = document.getElementById('mobile-menu-drawer');
+        if (menuBtn && menuDrawer) {
+            menuBtn.addEventListener('click', () => {
+                menuDrawer.classList.toggle('hidden');
+                const isHidden = menuDrawer.classList.contains('hidden');
+                menuBtn.innerHTML = isHidden ?
+                    '<span class="material-symbols-outlined text-3xl">menu</span>' :
+                    '<span class="material-symbols-outlined text-3xl">close</span>';
+            });
+        }
+
+        // 4. Active Link Highlight
+        const path = window.location.pathname;
+        const pageName = path.split("/").pop();
+
+        const navLinks = document.querySelectorAll('.nav-link, aside nav a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href) {
+                const linkPage = href.split('/').pop();
+                if (linkPage === pageName || (pageName === '' && linkPage === 'index.html')) {
+                    link.classList.remove('text-on-surface-variant', 'dark:text-outline-variant');
+                    link.classList.add('text-primary', 'dark:text-primary-fixed-dim', 'font-bold');
+
+                    // Desktop active line indicator
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                    } else if (link.classList.contains('mobile-nav-link')) {
+                        link.classList.add('bg-primary/5', 'px-3', 'py-1', 'rounded-lg');
+                    }
+
+                    if (link.tagName === 'A' && link.parentElement.tagName !== 'NAV' && !link.classList.contains('nav-link')) {
+                        // For sidebar style active
+                        link.classList.add('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                    }
+                } else {
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('pb-[6px]');
+                    }
+                }
+            }
+        });
+
+        // 5. Smooth Button & Nav Link Tactile Interactions (Scale)
+        const interactiveElements = document.querySelectorAll('button, .orbit-icon, .nav-link, aside nav a, #lmLinks a');
+        interactiveElements.forEach(el => {
+            el.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease';
+
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.97)';
+            });
+
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+        });
+
+        // 7. Smooth Entry Reveal Transitions
+        const observerOptions = {
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0px)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const scrollSections = document.querySelectorAll('section');
+        scrollSections.forEach(sec => {
+            if (sec.classList.contains('hero-gradient') || sec.closest('header') || sec.closest('footer') || sec.closest('aside')) return;
+            sec.style.opacity = '0';
+            sec.style.transform = 'translateY(25px)';
+            sec.style.transition = 'opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+            revealObserver.observe(sec);
+        });
+    });
+
+    // 5. Global State Accessors
+    window.KP_State = {
+        getAppointments: () => JSON.parse(localStorage.getItem('kp_appointments')),
+        addAppointment: (apt) => {
+            const list = JSON.parse(localStorage.getItem('kp_appointments'));
+            apt.id = 'apt-' + Date.now();
+            list.push(apt);
+            localStorage.setItem('kp_appointments', JSON.stringify(list));
+            // Increment savings slightly upon booking
+            const currentSavings = parseFloat(localStorage.getItem('kp_savings'));
+            localStorage.setItem('kp_savings', (currentSavings + 15.00).toFixed(2));
+        },
+        getPastVisits: () => JSON.parse(localStorage.getItem('kp_past_visits')),
+        getMembership: () => localStorage.getItem('kp_membership'),
+        setMembership: (tier) => {
+            localStorage.setItem('kp_membership', tier);
+            if (tier === 'Pro') {
+                localStorage.setItem('kp_savings', '432.50');
+            } else if (tier === 'Elite') {
+                localStorage.setItem('kp_savings', '850.00');
+            } else {
+                localStorage.setItem('kp_savings', '120.00');
+            }
+        },
+        getSavings: () => localStorage.getItem('kp_savings')
+    };
+})();
+
+</script>
+</body>
+
+</html>

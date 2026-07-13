@@ -1,0 +1,917 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Book a Visit | PawPal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;600;700&amp;family=Nunito+Sans:wght@400;600;700;800&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+        .hide-scrollbar::-webkit-scrollbar { display: none; }
+        .hide-scrollbar { -ms-overflow-style: none; scrollbar-width: none; }
+        
+        .tactile-card {
+            transition: transform 0.2s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.2s ease;
+        }
+        .tactile-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px -10px rgba(0, 106, 101, 0.15);
+        }
+        .active-pill {
+            box-shadow: inset 0 2px 4px rgba(0,0,0,0.05);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "primary-fixed-dim": "#5dd9d0",
+                        "inverse-primary": "#5dd9d0",
+                        "surface-variant": "#e1e3e4",
+                        "on-tertiary-fixed-variant": "#733600",
+                        "on-tertiary-container": "#783901",
+                        "surface-tint": "#006a65",
+                        "secondary": "#735c00",
+                        "surface-container": "#edeeef",
+                        "surface-dim": "#d9dadb",
+                        "on-surface": "#191c1d",
+                        "on-secondary-fixed": "#241a00",
+                        "secondary-container": "#fcd664",
+                        "on-secondary": "#ffffff",
+                        "surface-container-high": "#e7e8e9",
+                        "error-container": "#ffdad6",
+                        "tertiary": "#914c16",
+                        "on-error": "#ffffff",
+                        "primary-container": "#4ecdc4",
+                        "tertiary-container": "#ffa568",
+                        "on-surface-variant": "#3d4948",
+                        "on-tertiary": "#ffffff",
+                        "primary-fixed": "#7cf6ec",
+                        "inverse-surface": "#2e3132",
+                        "surface-container-highest": "#e1e3e4",
+                        "on-secondary-container": "#745c00",
+                        "on-background": "#191c1d",
+                        "surface-container-low": "#f3f4f5",
+                        "on-tertiary-fixed": "#311300",
+                        "surface-bright": "#f8f9fa",
+                        "secondary-fixed": "#ffe088",
+                        "background": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#574500",
+                        "on-primary-fixed-variant": "#00504c",
+                        "tertiary-fixed-dim": "#ffb688",
+                        "on-primary-fixed": "#00201e",
+                        "secondary-fixed-dim": "#e7c353",
+                        "outline-variant": "#bcc9c7",
+                        "outline": "#6c7a78",
+                        "on-primary": "#ffffff",
+                        "surface": "#f8f9fa",
+                        "inverse-on-surface": "#f0f1f2",
+                        "tertiary-fixed": "#ffdbc7",
+                        "primary": "#006a65",
+                        "on-primary-container": "#00544f",
+                        "surface-container-lowest": "#ffffff",
+                        "error": "#ba1a1a",
+                        "on-error-container": "#93000a"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "container-max": "1200px",
+                        "margin-mobile": "16px",
+                        "xs": "4px",
+                        "base": "8px",
+                        "gutter": "24px",
+                        "xl": "80px",
+                        "lg": "48px",
+                        "sm": "12px",
+                        "md": "24px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Quicksand"],
+                        "headline-lg-mobile": ["Quicksand"],
+                        "body-sm": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"],
+                        "body-lg": ["Nunito Sans"],
+                        "headline-lg": ["Quicksand"],
+                        "label-caps": ["Nunito Sans"],
+                        "headline-sm": ["Quicksand"],
+                        "label-bold": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                        "headline-lg-mobile": ["26px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                        "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                        "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                        "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                        "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                        "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                        "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+</head>
+<body class="bg-surface text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container overflow-x-hidden">
+<!-- Top Navigation Bar -->
+    <div class="lm-nav-root">
+      <nav id="lmNavbar">
+        <a href="index.html" class="logo">
+          <span class="logo-dot"></span>
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1; margin-right: -4px;">pets</span>
+          PawPal
+        </a>
+
+        <ul class="links" id="lmLinks">
+          <span class="pill-indicator" id="lmPillIndicator"></span>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="booking.html" data-page="booking.html">Booking</a></li>
+          <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+          <li><a href="membership.html" data-page="membership.html">Membership</a></li>
+          <li><a href="guide.html" data-page="guide.html">Guide</a></li>
+        </ul>
+
+        <div class="actions">
+          <button onclick="window.location.href='membership.html'" class="btn-cta">Join Now</button>
+          <button class="burger" id="lmBurger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="lmMobileMenu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="guide.html">Guide</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-xl py-lg">
+<!-- Hero Section & Service Selection -->
+<section class="mb-xl">
+<h1 class="font-headline-lg text-headline-lg-mobile md:text-headline-lg text-on-surface mb-base">Book Care for Your Best Friend</h1>
+<p class="text-on-surface-variant max-w-2xl mb-lg font-body-lg text-body-lg">Find the best veterinary care, grooming, and specialized services near you with PawPal's certified partner network.</p>
+<!-- Service Chips -->
+<div class="flex flex-wrap gap-sm mb-lg">
+<button class="flex items-center gap-xs px-md py-base bg-primary text-on-primary rounded-full tactile-card">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">medical_services</span>
+<span class="font-label-bold">Veterinary</span>
+</button>
+<button class="flex items-center gap-xs px-md py-base bg-surface-container-highest text-on-surface-variant rounded-full tactile-card hover:bg-primary-container/20">
+<span class="material-symbols-outlined">content_cut</span>
+<span class="font-label-bold">Grooming</span>
+</button>
+<button class="flex items-center gap-xs px-md py-base bg-surface-container-highest text-on-surface-variant rounded-full tactile-card hover:bg-primary-container/20">
+<span class="material-symbols-outlined">vaccines</span>
+<span class="font-label-bold">Vaccination</span>
+</button>
+<button class="flex items-center gap-xs px-md py-base bg-surface-container-highest text-on-surface-variant rounded-full tactile-card hover:bg-primary-container/20">
+<span class="material-symbols-outlined">emergency</span>
+<span class="font-label-bold">Emergency</span>
+</button>
+</div>
+<!-- Search & Filters Bento -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-md items-center bg-surface-container-low p-md rounded-[2rem] border border-outline-variant/30">
+<div class="md:col-span-5 relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">search</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary font-body-md" placeholder="Search clinics or services..." type="text"/>
+</div>
+<div class="md:col-span-4 relative">
+<span class="material-symbols-outlined absolute left-md top-1/2 -translate-y-1/2 text-outline">location_on</span>
+<input class="w-full pl-xl pr-md py-sm bg-surface-container-lowest border-none rounded-xl focus:ring-2 focus:ring-primary font-body-md" placeholder="New York, NY" type="text"/>
+</div>
+<div class="md:col-span-3 flex gap-sm">
+<button class="flex-1 bg-secondary-container text-on-secondary-container py-sm rounded-xl font-label-bold flex items-center justify-center gap-xs tactile-card">
+<span class="material-symbols-outlined">tune</span>
+                        Filters
+                    </button>
+</div>
+</div>
+</section>
+<!-- Nearby Clinics: Map & List View -->
+<section class="grid grid-cols-1 lg:grid-cols-12 gap-gutter items-start">
+<!-- List View (Left Column) -->
+<div class="lg:col-span-7 flex flex-col gap-md">
+<div class="flex justify-between items-end mb-sm">
+<div>
+<h2 class="font-headline-sm text-headline-sm text-on-surface">Nearby Best Clinics</h2>
+<p class="font-body-sm text-body-sm text-on-surface-variant">24 partners found in your area</p>
+</div>
+<div class="flex bg-surface-container rounded-full p-xs">
+<button class="px-md py-xs bg-surface-container-lowest shadow-sm rounded-full font-label-bold text-primary">List</button>
+<button class="px-md py-xs text-on-surface-variant font-label-bold">Map</button>
+</div>
+</div>
+<!-- Clinic Card 1 -->
+<div class="bg-surface-container-lowest p-md rounded-[2rem] border border-outline-variant/20 tactile-card flex flex-col md:flex-row gap-md">
+<div class="w-full md:w-48 h-32 rounded-xl bg-cover bg-center overflow-hidden flex-shrink-0" data-alt="A bright, modern pet clinic interior with clean white walls, minimalist wooden furniture, and soft teal accents. A professional yet welcoming veterinary reception area is visible with large windows letting in natural sunlight, embodying a high-end light mode aesthetic." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCRKLsAjROFyX4hTxYTM1QZwuv94HGfPQJpAbc_EwGDU6sIW9ksQAP2NDu8fVfDrBKYQ4iVYbmXH21UYfEFE3WeLZ3veIfNuRTy_IpB-2gNXsfHlUHO71vbgbblyCUDNwmphKjmEZD4q1_R9nasyYBHSM7khPaDPVi-KMiTAuYqFINUosI3S_IN_v8Z1wgkVtESE4OGCv2pVcGy0jNrh8UvIiqnhpKxssazPsOD3zfBCCIJVrUu6G6fgO7VBNCQmbxGImoUSBTsVxcN')"></div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">Paws &amp; Whiskers Hospital</h3>
+<div class="flex items-center gap-xs bg-secondary-container/30 px-sm py-xs rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-on-secondary-container">4.9</span>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">location_on</span> 1.2 miles away • Upper East Side
+                        </p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">VACCINES</span>
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">DENTAL</span>
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">SURGERY</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="text-primary font-label-bold flex items-center gap-xs">
+<span class="material-symbols-outlined">event_available</span>
+                                Next: Today, 3:00 PM
+                            </div>
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded-xl font-label-bold hover:opacity-90 active:scale-95 transition-all">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+<!-- Clinic Card 2 -->
+<div class="bg-surface-container-lowest p-md rounded-[2rem] border border-outline-variant/20 tactile-card flex flex-col md:flex-row gap-md">
+<div class="w-full md:w-48 h-32 rounded-xl bg-cover bg-center overflow-hidden flex-shrink-0" data-alt="A specialized pet wellness center featuring a dedicated grooming station with gold fixtures and teal grooming tables. The environment is spacious and airy, filled with lush indoor plants and soft ambient lighting that evokes a sense of tranquility and professional care." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuDFNA-iqPPgPLsPXCk2r7Vr5ToNDnSmzN5ZMidFNRBZHdDnbK-ovaqgrk5UyL98Vq8TkPRAOm7sNbOqc7boW58R98J_u6A5fNqAqhN3PkonWvMLQbUYfuRJuY62etVMLtIqCfXazVWTtKSnrBVgB0QaAEMxj8sXUKeU7CglKA8EzBblDX9XcsMckAkpJsZNpTcnMiNlgeATu_scDJGdzssoxuUl0f8_syo7OC0-hxnO0xH4x_KsuGz_k09WMB-ANAIc23M-6A67KZsd')"></div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">The Happy Hound Center</h3>
+<div class="flex items-center gap-xs bg-secondary-container/30 px-sm py-xs rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-on-secondary-container">4.7</span>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">location_on</span> 2.5 miles away • Midtown
+                        </p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">GROOMING</span>
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">THERAPY</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="text-tertiary font-label-bold flex items-center gap-xs">
+<span class="material-symbols-outlined">schedule</span>
+                                Next: Tomorrow, 9:00 AM
+                            </div>
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded-xl font-label-bold hover:opacity-90 active:scale-95 transition-all">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+<!-- Clinic Card 3 -->
+<div class="bg-surface-container-lowest p-md rounded-[2rem] border border-outline-variant/20 tactile-card flex flex-col md:flex-row gap-md">
+<div class="w-full md:w-48 h-32 rounded-xl bg-cover bg-center overflow-hidden flex-shrink-0" data-alt="A modern veterinary clinic examination room designed with a pet-friendly approach. Features include a sleek, low-profile examination table in teal, warm wood wall panels, and state-of-the-art medical equipment organized neatly. The atmosphere is warm, bright, and exceptionally clean." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuCqFNwKZ-vqc2SrHnapBmbExXvXlxm5qSedASt7T51i_WS6uKGNSfRj6qiH-tQiA6LVgkSkAzWXiTomevqiTTD33EsR_g9C8wnSfvc9R0XsIFEKsA6Nj15fTI4qRFfSKYE_w47pw6-xh5iWWUPnW0yLXrmOSdDHTPcPtN_cTpXnwNc2jN6ok010X2kIqqYaRTYPNBiFP_6H7KHvS08jgH2K_ZPB4G3uPLTT8QoPBwiQhX0kX2L8u1gXLVs0rDi7ab4lz2WHjn474mOl')"></div>
+<div class="flex-grow">
+<div class="flex justify-between items-start mb-xs">
+<h3 class="font-headline-sm text-headline-sm text-on-surface">City Pet Specialists</h3>
+<div class="flex items-center gap-xs bg-secondary-container/30 px-sm py-xs rounded-full">
+<span class="material-symbols-outlined text-secondary text-sm" style="font-variation-settings: 'FILL' 1;">star</span>
+<span class="font-label-bold text-on-secondary-container">4.8</span>
+</div>
+</div>
+<p class="font-body-sm text-on-surface-variant mb-sm flex items-center gap-xs">
+<span class="material-symbols-outlined text-sm">location_on</span> 3.1 miles away • Brooklyn
+                        </p>
+<div class="flex flex-wrap gap-xs mb-md">
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">GENERAL CARE</span>
+<span class="px-sm py-xs bg-surface-container rounded-full font-label-caps text-on-surface-variant">X-RAY</span>
+</div>
+<div class="flex items-center justify-between">
+<div class="text-primary font-label-bold flex items-center gap-xs">
+<span class="material-symbols-outlined">event_available</span>
+                                Next: Today, 5:30 PM
+                            </div>
+<button class="bg-primary-container text-on-primary-container px-md py-sm rounded-xl font-label-bold hover:opacity-90 active:scale-95 transition-all">
+                                Book Now
+                            </button>
+</div>
+</div>
+</div>
+</div>
+<!-- Map Sticky View (Right Column) -->
+<div class="lg:col-span-5 sticky top-32 hidden lg:block">
+<div class="bg-surface-container rounded-[2.5rem] overflow-hidden border border-outline-variant/20 h-[600px] relative">
+<div class="absolute inset-0 grayscale contrast-[0.9] brightness-[1.1] opacity-70" data-alt="A detailed, clean minimalist map of Manhattan showing clinic locations as elegant teal paw icons. The map style is high-end, featuring a light mode color palette with soft gray streets and muted secondary yellow accents for landmarks, maintaining a tactile and friendly aesthetic." data-location="New York" style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuD3qT1EdJdD-z-ktghpgSYE6cF1ppBXYSaN0l_74Nq9g0NKgCj_MPF8unXDl3HxRR48lhcLH9g6LxOYHZD0pC1wRP7Z7Sf17WQDkZhPeuiwtvS_RyR1Y3PSU4Ks1-z2aBg2MfXBaF7yUoQkYEtRfMJvyqWhOSRncDLpD-D_VTJW1pOyo9ZsQQeYEV_DdX8azhVIYeWdVvD7XufeStXEo_rVqGGgOGqymMC36hOBkdPEKz8J1gDhr-aLZTBzt5dFpQBKKRA8HVY7d8o6')"></div>
+<!-- Map Overlays -->
+<div class="absolute top-md left-md right-md flex justify-between items-center">
+<div class="bg-surface/90 backdrop-blur px-md py-sm rounded-full shadow-sm flex items-center gap-sm">
+<div class="w-3 h-3 bg-primary rounded-full animate-pulse"></div>
+<span class="font-label-bold text-on-surface">Searching New York...</span>
+</div>
+</div>
+<!-- Map Pins (Mock) -->
+<div class="absolute top-1/3 left-1/2 -translate-x-1/2 -translate-y-1/2 group cursor-pointer">
+<div class="w-12 h-12 bg-primary text-on-primary rounded-full flex items-center justify-center shadow-lg border-2 border-surface group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">pets</span>
+</div>
+<div class="absolute top-full mt-sm left-1/2 -translate-x-1/2 bg-surface p-base rounded-lg shadow-xl opacity-0 group-hover:opacity-100 transition-opacity whitespace-nowrap z-10">
+<p class="font-label-bold text-primary">Paws &amp; Whiskers</p>
+<p class="text-[10px] text-on-surface-variant uppercase tracking-wider">1.2 mi away</p>
+</div>
+</div>
+<!-- Bottom Map Tool -->
+<div class="absolute bottom-md left-md right-md bg-surface/90 backdrop-blur-md p-md rounded-2xl shadow-lg border border-outline-variant/20">
+<div class="flex items-center gap-md">
+<div class="w-12 h-12 rounded-lg bg-primary/10 flex items-center justify-center">
+<span class="material-symbols-outlined text-primary">navigation</span>
+</div>
+<div>
+<p class="font-label-bold text-on-surface">Enable Live Tracking</p>
+<p class="font-body-sm text-on-surface-variant">Find the nearest clinic in real-time</p>
+</div>
+<button class="ml-auto bg-primary text-on-primary px-md py-sm rounded-xl font-label-bold active:scale-95 transition-transform">
+                                Allow
+                            </button>
+</div>
+</div>
+</div>
+</div>
+</section>
+
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest w-full py-lg px-margin-mobile md:px-xl flex flex-col md:flex-row justify-between gap-gutter max-w-container-max mx-auto rounded-t-xl mt-xl">
+<div class="flex flex-col gap-base">
+<div class="flex items-center gap-base">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">pets</span>
+<span class="font-headline-sm text-headline-sm font-bold text-primary dark:text-inverse-primary">PawPal Care</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant max-w-xs">Premium health and lifestyle platform for modern pet parents. Trusted by 50,000+ pets.</p>
+<div class="flex gap-sm mt-base">
+<a class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">language</span>
+</a>
+<a class="w-8 h-8 rounded-full bg-surface-container-highest flex items-center justify-center text-primary hover:bg-primary hover:text-on-primary transition-all" href="#">
+<span class="material-symbols-outlined text-sm">share</span>
+</a>
+</div>
+</div>
+<div class="grid grid-cols-2 gap-xl">
+<div class="flex flex-col gap-sm">
+<p class="font-label-bold text-on-surface uppercase tracking-widest text-[10px] mb-xs">Services</p>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">Veterinary</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">Grooming</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">Training</a>
+</div>
+<div class="flex flex-col gap-sm">
+<p class="font-label-bold text-on-surface uppercase tracking-widest text-[10px] mb-xs">Resources</p>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">Terms of Service</a>
+<a class="text-on-surface-variant dark:text-outline hover:text-secondary dark:hover:text-secondary-fixed-dim underline transition-all font-body-sm text-body-sm" href="#">FAQ</a>
+</div>
+</div>
+<div class="flex flex-col items-end justify-between md:text-right gap-lg">
+<div class="bg-surface-container-lowest p-md rounded-2xl border border-outline-variant/30 flex items-center gap-md">
+<div>
+<p class="font-label-bold text-on-surface">Emergency Care</p>
+<p class="font-body-sm text-primary">Available 24/7</p>
+</div>
+<span class="material-symbols-outlined text-error text-3xl animate-pulse">emergency</span>
+</div>
+<p class="font-body-sm text-body-sm text-on-surface-variant">© 2024 PawPal Care. All paws reserved.</p>
+</div>
+</footer>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 z-[60] flex justify-around items-center py-base px-sm">
+<a href="index.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-bold">Home</span>
+</a>
+<a href="booking.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-label-bold">Booking</span>
+</a>
+<a href="membership.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="text-[10px] font-label-bold">Membership</span>
+</a>
+<a href="dashboard.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-bold">Profile</span>
+</a>
+</nav>
+<script>
+        // Micro-interactions for chips
+        document.querySelectorAll('button.rounded-full').forEach(btn => {
+            btn.addEventListener('click', function() {
+                // If it's a chip (has a specific structure)
+                if (this.querySelector('span')) {
+                    const isPrimary = this.classList.contains('bg-primary');
+                    if (!isPrimary) {
+                        // Reset all sibling chips to default
+                        this.parentElement.querySelectorAll('button').forEach(b => {
+                            b.classList.remove('bg-primary', 'text-on-primary');
+                            b.classList.add('bg-surface-container-highest', 'text-on-surface-variant');
+                        });
+                        // Activate this one
+                        this.classList.remove('bg-surface-container-highest', 'text-on-surface-variant');
+                        this.classList.add('bg-primary', 'text-on-primary');
+                    }
+                }
+            });
+        });
+    </script>
+<script>
+// Shared JavaScript for Kindred Paws Website Unification
+// Manages common states: theme (dark/light), membership plan, and appointments list.
+
+(function () {
+    // Synchronously inject all layout, FOUC-prevention, and navbar styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .material-symbols-outlined {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      body {
+        animation: lmFadeIn 0.3s ease-out forwards;
+      }
+      @keyframes lmFadeIn {
+        from { opacity: 0; transform: translateY(2px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .lm-nav-root {
+        --bg: #fbfaf6;
+        --bg-blur: rgba(251, 250, 246, 0.75);
+        --ink: #23221f;
+        --muted: #7a776d;
+        --accent: #ffe088;
+        --accent-soft: #fff3d1;
+        --line: #ece8de;
+        --pill: #f1efe6;
+        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .lm-nav-root * { box-sizing: border-box; }
+      .lm-nav-root nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: var(--bg-blur);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+      }
+      .lm-nav-root nav.scrolled {
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 24px rgba(35, 34, 31, 0.06);
+        padding: 10px 32px;
+      }
+      .lm-nav-root .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .lm-nav-root .logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: lm-pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes lm-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 224, 136, 0.6); }
+        50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(255, 224, 136, 0); }
+      }
+      .lm-nav-root .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 6px;
+        background: var(--pill);
+        border-radius: 999px;
+        isolation: isolate;
+      }
+      .lm-nav-root .links li { position: static; }
+      .lm-nav-root .links a {
+        position: relative;
+        display: inline-block;
+        padding: 9px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        z-index: 2;
+        transition: color 0.3s ease;
+      }
+      .lm-nav-root .links a:hover { color: var(--ink); }
+      .lm-nav-root .links a.active { color: var(--ink); }
+      .lm-nav-root .pill-indicator {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        height: calc(100% - 12px);
+        background: var(--accent);
+        border-radius: 999px;
+        z-index: 1;
+        transition: left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+        box-shadow: 0 4px 14px rgba(255, 224, 136, 0.4);
+      }
+      .lm-nav-root .actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .lm-nav-root .btn-cta {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+      .lm-nav-root .btn-cta:hover {
+        background: var(--accent);
+        color: var(--ink);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 224, 136, 0.45);
+      }
+      .lm-nav-root .btn-cta:active { transform: translateY(0) scale(0.98); }
+      .lm-nav-root .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .lm-nav-root .burger span {
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .lm-nav-root .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .lm-nav-root .burger.open span:nth-child(2) { opacity: 0; }
+      .lm-nav-root .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .lm-nav-root .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+      }
+      .lm-nav-root .mobile-menu.open { max-height: 320px; }
+      .lm-nav-root .mobile-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 12px 24px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lm-nav-root .mobile-menu li {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .lm-nav-root .mobile-menu.open li { opacity: 1; transform: translateY(0); }
+      .lm-nav-root .mobile-menu.open li:nth-child(1) { transition-delay: 0.05s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(2) { transition-delay: 0.1s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(3) { transition-delay: 0.15s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(4) { transition-delay: 0.2s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(5) { transition-delay: 0.25s; }
+      .lm-nav-root .mobile-menu a {
+        display: block;
+        padding: 12px 4px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        .lm-nav-root .links { display: none; }
+        .lm-nav-root .burger { display: flex; }
+        .lm-nav-root .mobile-menu { display: block; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // 1. Initial State Setup
+    const defaultAppointments = [
+        {
+            id: 'apt-1',
+            type: 'Grooming',
+            title: 'Full Spa Treatment',
+            provider: 'Sarah W.',
+            dateTime: 'Oct 24, 10:30 AM',
+            notes: 'Trimmed nails, coat de-shedded.',
+            date: 'Oct 24, 2026'
+        },
+        {
+            id: 'apt-2',
+            type: 'Checkup',
+            title: 'Dental Cleaning',
+            provider: 'Main Street Clinic',
+            dateTime: 'Nov 05, 02:00 PM',
+            notes: 'Routine cleaning and plaque removal.',
+            date: 'Nov 05, 2026'
+        }
+    ];
+
+    const defaultPastVisits = [
+        {
+            date: 'Sept 12, 2026',
+            type: 'vaccines',
+            service: 'Annual Vaccination',
+            provider: 'Dr. James Peterson',
+            notes: 'Excellent vitals, heart rate normal.',
+            hasReport: true
+        },
+        {
+            date: 'Aug 05, 2026',
+            type: 'content_cut',
+            service: 'Summer Grooming',
+            provider: 'Paws & Claws Spa',
+            notes: 'Trimmed nails, coat de-shedded.',
+            hasReport: false
+        },
+        {
+            date: 'May 21, 2026',
+            type: 'stethoscope',
+            service: 'Emergency Consultation',
+            provider: 'Night Owl ER',
+            notes: 'Mild upset stomach. Recovery fast.',
+            hasReport: true
+        }
+    ];
+
+    if (!localStorage.getItem('kp_appointments')) {
+        localStorage.setItem('kp_appointments', JSON.stringify(defaultAppointments));
+    }
+    if (!localStorage.getItem('kp_past_visits')) {
+        localStorage.setItem('kp_past_visits', JSON.stringify(defaultPastVisits));
+    }
+    if (!localStorage.getItem('kp_membership')) {
+        localStorage.setItem('kp_membership', 'Basic');
+    }
+    if (!localStorage.getItem('kp_savings')) {
+        localStorage.setItem('kp_savings', '120.00'); // Initial savings
+    }
+
+    // 2. Theme Management
+    function initTheme() {
+        const theme = 'light';
+        document.documentElement.className = theme;
+        updateThemeToggleIcons(theme);
+    }
+
+    function toggleTheme() {
+        const current = localStorage.getItem('kp_theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('kp_theme', next);
+        document.documentElement.className = next;
+        updateThemeToggleIcons(next);
+    }
+
+    function updateThemeToggleIcons(theme) {
+        const icons = document.querySelectorAll('[data-icon="settings"]');
+        icons.forEach(el => {
+            el.innerHTML = theme === 'light' ? 'dark_mode' : 'light_mode';
+            el.title = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+            el.style.cursor = 'pointer';
+        });
+    }
+
+
+    function injectNavbar() {
+        const nav = document.getElementById('lmNavbar');
+        if (!nav) return;
+        const links = document.querySelectorAll('#lmLinks a');
+        const pill = document.getElementById('lmPillIndicator');
+        const linksContainer = document.getElementById('lmLinks');
+        const burger = document.getElementById('lmBurger');
+        const mobileMenu = document.getElementById('lmMobileMenu');
+
+        function movePill(el) {
+            const containerRect = linksContainer.getBoundingClientRect();
+            const linkRect = el.getBoundingClientRect();
+            pill.style.left = (linkRect.left - containerRect.left) + 'px';
+            pill.style.width = linkRect.width + 'px';
+        }
+
+        function initPill() {
+            const path = window.location.pathname;
+            const pageName = path.split("/").pop() || 'index.html';
+
+            let active = null;
+            links.forEach(link => {
+                const page = link.getAttribute('data-page');
+                if (page === pageName || (pageName === '' && page === 'index.html')) {
+                    link.classList.add('active');
+                    active = link;
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            if (!active) return;
+            pill.style.transition = 'none';
+            movePill(active);
+            requestAnimationFrame(() => {
+                pill.style.transition = 'left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1)';
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        window.addEventListener('resize', initPill);
+        initPill();
+    }
+
+    // Bind events on load
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        injectNavbar();
+
+        // Fade in material icons once fonts are downloaded to prevent unstyled text flashes
+        const icons = document.querySelectorAll('.material-symbols-outlined');
+        if (document.fonts) {
+            document.fonts.ready.then(() => {
+                icons.forEach(el => el.style.opacity = '1');
+            });
+        } else {
+            icons.forEach(el => el.style.opacity = '1');
+        }
+
+        const settingsIcons = document.querySelectorAll('[data-icon="settings"]');
+        settingsIcons.forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleTheme();
+            });
+        });
+
+        // 3. Mobile Hamburger Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuDrawer = document.getElementById('mobile-menu-drawer');
+        if (menuBtn && menuDrawer) {
+            menuBtn.addEventListener('click', () => {
+                menuDrawer.classList.toggle('hidden');
+                const isHidden = menuDrawer.classList.contains('hidden');
+                menuBtn.innerHTML = isHidden ?
+                    '<span class="material-symbols-outlined text-3xl">menu</span>' :
+                    '<span class="material-symbols-outlined text-3xl">close</span>';
+            });
+        }
+
+        // 4. Active Link Highlight
+        const path = window.location.pathname;
+        const pageName = path.split("/").pop();
+
+        const navLinks = document.querySelectorAll('.nav-link, aside nav a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href) {
+                const linkPage = href.split('/').pop();
+                if (linkPage === pageName || (pageName === '' && linkPage === 'index.html')) {
+                    link.classList.remove('text-on-surface-variant', 'dark:text-outline-variant');
+                    link.classList.add('text-primary', 'dark:text-primary-fixed-dim', 'font-bold');
+
+                    // Desktop active line indicator
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                    } else if (link.classList.contains('mobile-nav-link')) {
+                        link.classList.add('bg-primary/5', 'px-3', 'py-1', 'rounded-lg');
+                    }
+
+                    if (link.tagName === 'A' && link.parentElement.tagName !== 'NAV' && !link.classList.contains('nav-link')) {
+                        // For sidebar style active
+                        link.classList.add('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                    }
+                } else {
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('pb-[6px]');
+                    }
+                }
+            }
+        });
+
+        // 5. Smooth Button & Nav Link Tactile Interactions (Scale)
+        const interactiveElements = document.querySelectorAll('button, .orbit-icon, .nav-link, aside nav a, #lmLinks a');
+        interactiveElements.forEach(el => {
+            el.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease';
+
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.97)';
+            });
+
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+        });
+
+        // 7. Smooth Entry Reveal Transitions
+        const observerOptions = {
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0px)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const scrollSections = document.querySelectorAll('section');
+        scrollSections.forEach(sec => {
+            if (sec.classList.contains('hero-gradient') || sec.closest('header') || sec.closest('footer') || sec.closest('aside')) return;
+            sec.style.opacity = '0';
+            sec.style.transform = 'translateY(25px)';
+            sec.style.transition = 'opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+            revealObserver.observe(sec);
+        });
+    });
+
+    // 5. Global State Accessors
+    window.KP_State = {
+        getAppointments: () => JSON.parse(localStorage.getItem('kp_appointments')),
+        addAppointment: (apt) => {
+            const list = JSON.parse(localStorage.getItem('kp_appointments'));
+            apt.id = 'apt-' + Date.now();
+            list.push(apt);
+            localStorage.setItem('kp_appointments', JSON.stringify(list));
+            // Increment savings slightly upon booking
+            const currentSavings = parseFloat(localStorage.getItem('kp_savings'));
+            localStorage.setItem('kp_savings', (currentSavings + 15.00).toFixed(2));
+        },
+        getPastVisits: () => JSON.parse(localStorage.getItem('kp_past_visits')),
+        getMembership: () => localStorage.getItem('kp_membership'),
+        setMembership: (tier) => {
+            localStorage.setItem('kp_membership', tier);
+            if (tier === 'Pro') {
+                localStorage.setItem('kp_savings', '432.50');
+            } else if (tier === 'Elite') {
+                localStorage.setItem('kp_savings', '850.00');
+            } else {
+                localStorage.setItem('kp_savings', '120.00');
+            }
+        },
+        getSavings: () => localStorage.getItem('kp_savings')
+    };
+})();
+
+</script>
+</body></html>

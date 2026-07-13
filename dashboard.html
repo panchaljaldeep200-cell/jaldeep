@@ -1,0 +1,1077 @@
+﻿<!DOCTYPE html>
+<html class="light" lang="en">
+
+<head>
+    <meta charset="utf-8" />
+    <meta content="width=device-width, initial-scale=1.0" name="viewport" />
+    <title>Kindred Paws | Pet Parent Dashboard</title>
+    <!-- Material Symbols -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap"
+        rel="stylesheet" />
+    <!-- Google Fonts -->
+    <link
+        href="https://fonts.googleapis.com/css2?family=Quicksand:wght@300;400;500;600;700&amp;family=Nunito+Sans:ital,wght@0,200;0,400;0,600;0,700;0,800;1,400&amp;display=swap"
+        rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+    <script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "on-tertiary": "#ffffff",
+                        "surface-container-highest": "#d6e5e6",
+                        "tertiary": "#406922",
+                        "surface-container-high": "#dcebec",
+                        "on-secondary-container": "#725500",
+                        "secondary-fixed-dim": "#f1c048",
+                        "primary-fixed": "#a6eefe",
+                        "surface-container-low": "#e7f7f7",
+                        "surface-tint": "#126876",
+                        "inverse-primary": "#8ad1e1",
+                        "primary": "#126876",
+                        "tertiary-fixed": "#c0f19a",
+                        "surface-dim": "#ceddde",
+                        "error-container": "#ffdad6",
+                        "surface-variant": "#d6e5e6",
+                        "on-primary": "#ffffff",
+                        "on-surface-variant": "#3f484b",
+                        "surface": "#edfcfd",
+                        "on-primary-fixed-variant": "#004e5a",
+                        "primary-container": "#5ba3b2",
+                        "primary-fixed-dim": "#8ad1e1",
+                        "on-secondary": "#ffffff",
+                        "on-primary-container": "#00363f",
+                        "background": "#edfcfd",
+                        "on-surface": "#101e1f",
+                        "on-tertiary-container": "#183800",
+                        "error": "#ba1a1a",
+                        "inverse-on-surface": "#e5f4f4",
+                        "on-error": "#ffffff",
+                        "on-primary-fixed": "#001f25",
+                        "on-background": "#101e1f",
+                        "on-error-container": "#93000a",
+                        "surface-container": "#e2f1f2",
+                        "secondary-container": "#fdcb52",
+                        "tertiary-fixed-dim": "#a5d480",
+                        "outline": "#6f797b",
+                        "tertiary-container": "#78a557",
+                        "on-tertiary-fixed-variant": "#29500b",
+                        "outline-variant": "#bec8cb",
+                        "inverse-surface": "#253334",
+                        "surface-container-lowest": "#ffffff",
+                        "on-secondary-fixed-variant": "#5b4300",
+                        "secondary-fixed": "#ffdf9c",
+                        "on-secondary-fixed": "#251a00",
+                        "secondary": "#785a00",
+                        "surface-bright": "#edfcfd",
+                        "on-tertiary-fixed": "#0b2000"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "lg": "40px",
+                        "container-max": "1200px",
+                        "xs": "4px",
+                        "margin-mobile": "16px",
+                        "base": "8px",
+                        "sm": "12px",
+                        "gutter": "24px",
+                        "md": "24px",
+                        "margin-desktop": "32px",
+                        "xl": "64px"
+                    },
+                    "fontFamily": {
+                        "headline-lg-mobile": ["Quicksand"],
+                        "label-sm": ["Nunito Sans"],
+                        "display-lg": ["Quicksand"],
+                        "headline-md": ["Quicksand"],
+                        "label-lg": ["Nunito Sans"],
+                        "body-md": ["Nunito Sans"],
+                        "headline-lg": ["Quicksand"],
+                        "body-lg": ["Nunito Sans"]
+                    },
+                    "fontSize": {
+                        "headline-lg-mobile": ["28px", { "lineHeight": "36px", "fontWeight": "700" }],
+                        "label-sm": ["12px", { "lineHeight": "16px", "fontWeight": "600" }],
+                        "display-lg": ["48px", { "lineHeight": "56px", "letterSpacing": "-0.02em", "fontWeight": "700" }],
+                        "headline-md": ["24px", { "lineHeight": "32px", "fontWeight": "600" }],
+                        "label-lg": ["14px", { "lineHeight": "20px", "letterSpacing": "0.02em", "fontWeight": "700" }],
+                        "body-md": ["16px", { "lineHeight": "24px", "fontWeight": "400" }],
+                        "headline-lg": ["32px", { "lineHeight": "40px", "fontWeight": "700" }],
+                        "body-lg": ["18px", { "lineHeight": "28px", "fontWeight": "400" }]
+                    }
+                },
+            },
+        }
+    </script>
+    <style>
+        body {
+            background-color: #FCFCFA;
+            /* Brand Base */
+            color: #101e1f;
+        }
+
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+            vertical-align: middle;
+        }
+
+        .bento-card {
+            background: #ffffff;
+            box-shadow: 0px 4px 20px rgba(77, 91, 92, 0.06);
+            border-radius: 1.5rem;
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+        }
+
+        .bento-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0px 8px 30px rgba(91, 163, 178, 0.15);
+        }
+
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: transparent;
+        }
+
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bec8cb;
+            border-radius: 10px;
+        }
+    </style>
+    <!-- Load shared state scripts -->
+    <script>
+// Shared JavaScript for Kindred Paws Website Unification
+// Manages common states: theme (dark/light), membership plan, and appointments list.
+
+(function () {
+    // Synchronously inject all layout, FOUC-prevention, and navbar styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .material-symbols-outlined {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      body {
+        animation: lmFadeIn 0.3s ease-out forwards;
+      }
+      @keyframes lmFadeIn {
+        from { opacity: 0; transform: translateY(2px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .lm-nav-root {
+        --bg: #fbfaf6;
+        --bg-blur: rgba(251, 250, 246, 0.75);
+        --ink: #23221f;
+        --muted: #7a776d;
+        --accent: #ffe088;
+        --accent-soft: #fff3d1;
+        --line: #ece8de;
+        --pill: #f1efe6;
+        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .lm-nav-root * { box-sizing: border-box; }
+      .lm-nav-root nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: var(--bg-blur);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+      }
+      .lm-nav-root nav.scrolled {
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 24px rgba(35, 34, 31, 0.06);
+        padding: 10px 32px;
+      }
+      .lm-nav-root .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .lm-nav-root .logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: lm-pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes lm-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 224, 136, 0.6); }
+        50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(255, 224, 136, 0); }
+      }
+      .lm-nav-root .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 6px;
+        background: var(--pill);
+        border-radius: 999px;
+        isolation: isolate;
+      }
+      .lm-nav-root .links li { position: static; }
+      .lm-nav-root .links a {
+        position: relative;
+        display: inline-block;
+        padding: 9px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        z-index: 2;
+        transition: color 0.3s ease;
+      }
+      .lm-nav-root .links a:hover { color: var(--ink); }
+      .lm-nav-root .links a.active { color: var(--ink); }
+      .lm-nav-root .pill-indicator {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        height: calc(100% - 12px);
+        background: var(--accent);
+        border-radius: 999px;
+        z-index: 1;
+        transition: left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+        box-shadow: 0 4px 14px rgba(255, 224, 136, 0.4);
+      }
+      .lm-nav-root .actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .lm-nav-root .btn-cta {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+      .lm-nav-root .btn-cta:hover {
+        background: var(--accent);
+        color: var(--ink);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 224, 136, 0.45);
+      }
+      .lm-nav-root .btn-cta:active { transform: translateY(0) scale(0.98); }
+      .lm-nav-root .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .lm-nav-root .burger span {
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .lm-nav-root .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .lm-nav-root .burger.open span:nth-child(2) { opacity: 0; }
+      .lm-nav-root .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .lm-nav-root .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+      }
+      .lm-nav-root .mobile-menu.open { max-height: 320px; }
+      .lm-nav-root .mobile-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 12px 24px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lm-nav-root .mobile-menu li {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .lm-nav-root .mobile-menu.open li { opacity: 1; transform: translateY(0); }
+      .lm-nav-root .mobile-menu.open li:nth-child(1) { transition-delay: 0.05s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(2) { transition-delay: 0.1s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(3) { transition-delay: 0.15s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(4) { transition-delay: 0.2s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(5) { transition-delay: 0.25s; }
+      .lm-nav-root .mobile-menu a {
+        display: block;
+        padding: 12px 4px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        .lm-nav-root .links { display: none; }
+        .lm-nav-root .burger { display: flex; }
+        .lm-nav-root .mobile-menu { display: block; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // 1. Initial State Setup
+    const defaultAppointments = [
+        {
+            id: 'apt-1',
+            type: 'Grooming',
+            title: 'Full Spa Treatment',
+            provider: 'Sarah W.',
+            dateTime: 'Oct 24, 10:30 AM',
+            notes: 'Trimmed nails, coat de-shedded.',
+            date: 'Oct 24, 2026'
+        },
+        {
+            id: 'apt-2',
+            type: 'Checkup',
+            title: 'Dental Cleaning',
+            provider: 'Main Street Clinic',
+            dateTime: 'Nov 05, 02:00 PM',
+            notes: 'Routine cleaning and plaque removal.',
+            date: 'Nov 05, 2026'
+        }
+    ];
+
+    const defaultPastVisits = [
+        {
+            date: 'Sept 12, 2026',
+            type: 'vaccines',
+            service: 'Annual Vaccination',
+            provider: 'Dr. James Peterson',
+            notes: 'Excellent vitals, heart rate normal.',
+            hasReport: true
+        },
+        {
+            date: 'Aug 05, 2026',
+            type: 'content_cut',
+            service: 'Summer Grooming',
+            provider: 'Paws & Claws Spa',
+            notes: 'Trimmed nails, coat de-shedded.',
+            hasReport: false
+        },
+        {
+            date: 'May 21, 2026',
+            type: 'stethoscope',
+            service: 'Emergency Consultation',
+            provider: 'Night Owl ER',
+            notes: 'Mild upset stomach. Recovery fast.',
+            hasReport: true
+        }
+    ];
+
+    if (!localStorage.getItem('kp_appointments')) {
+        localStorage.setItem('kp_appointments', JSON.stringify(defaultAppointments));
+    }
+    if (!localStorage.getItem('kp_past_visits')) {
+        localStorage.setItem('kp_past_visits', JSON.stringify(defaultPastVisits));
+    }
+    if (!localStorage.getItem('kp_membership')) {
+        localStorage.setItem('kp_membership', 'Basic');
+    }
+    if (!localStorage.getItem('kp_savings')) {
+        localStorage.setItem('kp_savings', '120.00'); // Initial savings
+    }
+
+    // 2. Theme Management
+    function initTheme() {
+        const theme = 'light';
+        document.documentElement.className = theme;
+        updateThemeToggleIcons(theme);
+    }
+
+    function toggleTheme() {
+        const current = localStorage.getItem('kp_theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('kp_theme', next);
+        document.documentElement.className = next;
+        updateThemeToggleIcons(next);
+    }
+
+    function updateThemeToggleIcons(theme) {
+        const icons = document.querySelectorAll('[data-icon="settings"]');
+        icons.forEach(el => {
+            el.innerHTML = theme === 'light' ? 'dark_mode' : 'light_mode';
+            el.title = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+            el.style.cursor = 'pointer';
+        });
+    }
+
+
+    function injectNavbar() {
+        const nav = document.getElementById('lmNavbar');
+        if (!nav) return;
+        const links = document.querySelectorAll('#lmLinks a');
+        const pill = document.getElementById('lmPillIndicator');
+        const linksContainer = document.getElementById('lmLinks');
+        const burger = document.getElementById('lmBurger');
+        const mobileMenu = document.getElementById('lmMobileMenu');
+
+        function movePill(el) {
+            const containerRect = linksContainer.getBoundingClientRect();
+            const linkRect = el.getBoundingClientRect();
+            pill.style.left = (linkRect.left - containerRect.left) + 'px';
+            pill.style.width = linkRect.width + 'px';
+        }
+
+        function initPill() {
+            const path = window.location.pathname;
+            const pageName = path.split("/").pop() || 'index.html';
+
+            let active = null;
+            links.forEach(link => {
+                const page = link.getAttribute('data-page');
+                if (page === pageName || (pageName === '' && page === 'index.html')) {
+                    link.classList.add('active');
+                    active = link;
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            if (!active) return;
+            pill.style.transition = 'none';
+            movePill(active);
+            requestAnimationFrame(() => {
+                pill.style.transition = 'left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1)';
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        window.addEventListener('resize', initPill);
+        initPill();
+    }
+
+    // Bind events on load
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        injectNavbar();
+
+        // Fade in material icons once fonts are downloaded to prevent unstyled text flashes
+        const icons = document.querySelectorAll('.material-symbols-outlined');
+        if (document.fonts) {
+            document.fonts.ready.then(() => {
+                icons.forEach(el => el.style.opacity = '1');
+            });
+        } else {
+            icons.forEach(el => el.style.opacity = '1');
+        }
+
+        const settingsIcons = document.querySelectorAll('[data-icon="settings"]');
+        settingsIcons.forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleTheme();
+            });
+        });
+
+        // 3. Mobile Hamburger Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuDrawer = document.getElementById('mobile-menu-drawer');
+        if (menuBtn && menuDrawer) {
+            menuBtn.addEventListener('click', () => {
+                menuDrawer.classList.toggle('hidden');
+                const isHidden = menuDrawer.classList.contains('hidden');
+                menuBtn.innerHTML = isHidden ?
+                    '<span class="material-symbols-outlined text-3xl">menu</span>' :
+                    '<span class="material-symbols-outlined text-3xl">close</span>';
+            });
+        }
+
+        // 4. Active Link Highlight
+        const path = window.location.pathname;
+        const pageName = path.split("/").pop();
+
+        const navLinks = document.querySelectorAll('.nav-link, aside nav a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href) {
+                const linkPage = href.split('/').pop();
+                if (linkPage === pageName || (pageName === '' && linkPage === 'index.html')) {
+                    link.classList.remove('text-on-surface-variant', 'dark:text-outline-variant');
+                    link.classList.add('text-primary', 'dark:text-primary-fixed-dim', 'font-bold');
+
+                    // Desktop active line indicator
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                    } else if (link.classList.contains('mobile-nav-link')) {
+                        link.classList.add('bg-primary/5', 'px-3', 'py-1', 'rounded-lg');
+                    }
+
+                    if (link.tagName === 'A' && link.parentElement.tagName !== 'NAV' && !link.classList.contains('nav-link')) {
+                        // For sidebar style active
+                        link.classList.add('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                    }
+                } else {
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('pb-[6px]');
+                    }
+                }
+            }
+        });
+
+        // 5. Smooth Button & Nav Link Tactile Interactions (Scale)
+        const interactiveElements = document.querySelectorAll('button, .orbit-icon, .nav-link, aside nav a, #lmLinks a');
+        interactiveElements.forEach(el => {
+            el.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease';
+
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.97)';
+            });
+
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+        });
+
+        // 7. Smooth Entry Reveal Transitions
+        const observerOptions = {
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0px)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const scrollSections = document.querySelectorAll('section');
+        scrollSections.forEach(sec => {
+            if (sec.classList.contains('hero-gradient') || sec.closest('header') || sec.closest('footer') || sec.closest('aside')) return;
+            sec.style.opacity = '0';
+            sec.style.transform = 'translateY(25px)';
+            sec.style.transition = 'opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+            revealObserver.observe(sec);
+        });
+    });
+
+    // 5. Global State Accessors
+    window.KP_State = {
+        getAppointments: () => JSON.parse(localStorage.getItem('kp_appointments')),
+        addAppointment: (apt) => {
+            const list = JSON.parse(localStorage.getItem('kp_appointments'));
+            apt.id = 'apt-' + Date.now();
+            list.push(apt);
+            localStorage.setItem('kp_appointments', JSON.stringify(list));
+            // Increment savings slightly upon booking
+            const currentSavings = parseFloat(localStorage.getItem('kp_savings'));
+            localStorage.setItem('kp_savings', (currentSavings + 15.00).toFixed(2));
+        },
+        getPastVisits: () => JSON.parse(localStorage.getItem('kp_past_visits')),
+        getMembership: () => localStorage.getItem('kp_membership'),
+        setMembership: (tier) => {
+            localStorage.setItem('kp_membership', tier);
+            if (tier === 'Pro') {
+                localStorage.setItem('kp_savings', '432.50');
+            } else if (tier === 'Elite') {
+                localStorage.setItem('kp_savings', '850.00');
+            } else {
+                localStorage.setItem('kp_savings', '120.00');
+            }
+        },
+        getSavings: () => localStorage.getItem('kp_savings')
+    };
+})();
+
+</script>
+</head>
+
+<body class="flex flex-col min-h-screen custom-scrollbar">
+    <!-- Top Navigation Bar -->
+    <!-- TopNavBar -->
+    <div class="lm-nav-root">
+        <nav id="lmNavbar">
+            <a href="index.html" class="logo">
+                <span class="logo-dot"></span>
+                <span class="material-symbols-outlined text-primary text-3xl"
+                    style="font-variation-settings: 'FILL' 1; margin-right: -4px;">pets</span>
+                PawPal
+            </a>
+
+            <ul class="links" id="lmLinks">
+                <span class="pill-indicator" id="lmPillIndicator"></span>
+                <li><a href="index.html" data-page="index.html">Home</a></li>
+                <li><a href="booking.html" data-page="booking.html">Booking</a></li>
+                <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+                <li><a href="membership.html" data-page="membership.html">Membership</a></li>
+                <li><a href="guide.html" data-page="guide.html">Guide</a></li>
+            </ul>
+
+            <div class="actions">
+                <button onclick="window.location.href='membership.html'" class="btn-cta">Join Now</button>
+                <button class="burger" id="lmBurger" aria-label="Menu">
+                    <span></span><span></span><span></span>
+                </button>
+            </div>
+
+            <div class="mobile-menu" id="lmMobileMenu">
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="booking.html">Booking</a></li>
+                    <li><a href="dashboard.html">Dashboard</a></li>
+                    <li><a href="membership.html">Membership</a></li>
+                    <li><a href="guide.html">Guide</a></li>
+                </ul>
+            </div>
+        </nav>
+    </div>
+    <div class="flex flex-1">
+        <!-- SideNavBar (Shared Component) -->
+        <aside
+            class="hidden md:flex flex-col h-[calc(100vh-80px)] w-64 bg-surface-container-low dark:bg-inverse-surface sticky top-20 rounded-r-xl shadow-[0px_4px_20px_rgba(77,91,92,0.06)] py-md px-sm z-50">
+            <div class="mb-lg px-4">
+                <h1 onclick="window.location.href='index.html'"
+                    class="font-headline-md text-headline-md text-primary dark:text-primary-fixed-dim cursor-pointer font-bold">
+                    Kindred Paws</h1>
+                <p class="font-body-md text-body-md text-on-surface-variant">Managing Bella's Health</p>
+            </div>
+            <nav class="flex-1 space-y-2">
+                <!-- Dashboard Active -->
+                <a class="flex items-center gap-sm transition-transform active:scale-98 bg-primary-container dark:bg-primary text-on-primary-container dark:text-on-primary rounded-full px-4 py-2 font-bold group"
+                    href="dashboard.html">
+                    <span class="material-symbols-outlined" data-icon="dashboard">dashboard</span>
+                    <span class="font-body-md text-body-md">Dashboard</span>
+                </a>
+                <!-- My Pets -->
+                <a class="flex items-center gap-sm transition-transform active:scale-98 text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-full group"
+                    href="dashboard.html">
+                    <span class="material-symbols-outlined" data-icon="pets">pets</span>
+                    <span class="font-body-md text-body-md">My Pets</span>
+                </a>
+                <!-- Health Records -->
+                <a onclick="alert('Viewing Complete Digital Health Records for Bella: Vaccinations, Weight logs, and Vet summaries are fully up to date.')"
+                    class="flex items-center gap-sm transition-transform active:scale-98 text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-full group cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="medical_services">medical_services</span>
+                    <span class="font-body-md text-body-md">Health Records</span>
+                </a>
+                <!-- Appointments -->
+                <a class="flex items-center gap-sm transition-transform active:scale-98 text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-full group"
+                    href="booking.html">
+                    <span class="material-symbols-outlined" data-icon="event_available">event_available</span>
+                    <span class="font-body-md text-body-md">Appointments</span>
+                </a>
+                <!-- Membership -->
+                <a class="flex items-center gap-sm transition-transform active:scale-98 text-on-surface-variant dark:text-outline-variant px-4 py-2 hover:bg-surface-variant dark:hover:bg-surface-container-highest transition-all rounded-full group"
+                    href="membership.html">
+                    <span class="material-symbols-outlined" data-icon="card_membership">card_membership</span>
+                    <span class="font-body-md text-body-md">Membership</span>
+                </a>
+            </nav>
+            <div class="mt-auto space-y-2 pt-md border-t border-surface-container-highest">
+                <button onclick="window.location.href='booking.html'"
+                    class="w-full bg-primary text-white py-3 rounded-full font-bold mb-4 active:scale-95 transition-transform hover:bg-surface-tint">Book
+                    New Visit</button>
+                <a onclick="alert('Kindred Care Support is available 24/7. Connecting to emergency triage chat...')"
+                    class="flex items-center gap-sm text-on-surface-variant px-4 py-2 hover:text-primary transition-colors cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="help">help</span>
+                    <span class="font-body-md text-body-md">Support</span>
+                </a>
+                <a onclick="logoutUser()"
+                    class="flex items-center gap-sm text-on-surface-variant px-4 py-2 hover:text-error transition-colors cursor-pointer"
+                    href="#">
+                    <span class="material-symbols-outlined" data-icon="logout">logout</span>
+                    <span class="font-body-md text-body-md">Log Out</span>
+                </a>
+            </div>
+        </aside>
+
+        <!-- Main Content Canvas -->
+        <main class="flex-1 w-full p-margin-mobile md:p-margin-desktop bg-surface overflow-x-hidden">
+            <!-- Header / Pet Parent Info -->
+            <header class="flex flex-col md:flex-row justify-between items-start md:items-center mb-lg gap-md">
+                <div class="flex items-center gap-md">
+                    <div class="relative">
+                        <div
+                            class="w-20 h-20 rounded-full border-4 border-white shadow-md overflow-hidden bg-surface-container-highest">
+                            <img class="w-full h-full object-cover" alt="Sarah Mitchell Profile Avatar"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAUCfQbkPRRGaXW48VrtuMw-EKEP1N1EkDHZFxftsftaGwoEtymvgaZ1V41WKOXFCvTYvqAmGZ2MIEWgmzroSDgKJbFQ4ja0qgH_YXilfNE6OmRvpmxkw-c7yz7A7pZJiRWTJG-MLQwtyj9Cl_i8eRUu09jDRzUIGkMHQ6gu32py5abgAK3WojaPnm3DecJQQZFepl4r3ckGBOfCB1h1n1a86JIOThoAgwi0rAUd8NgXlEyELQdvtA1VPgRWBJvds0gf8ggn7h_uNQ" />
+                        </div>
+                        <div
+                            class="absolute bottom-0 right-0 bg-tertiary w-6 h-6 rounded-full flex items-center justify-center border-2 border-white">
+                            <span class="material-symbols-outlined text-[14px] text-white"
+                                style="font-variation-settings: 'FILL' 1;">verified</span>
+                        </div>
+                    </div>
+                    <div>
+                        <div class="flex items-center gap-sm flex-wrap">
+                            <h2 class="font-headline-lg text-headline-lg text-on-surface font-bold">Hello, Sarah
+                                Mitchell</h2>
+                            <span id="user-membership-badge"
+                                class="px-3 py-0.5 bg-primary/10 text-primary font-label-lg text-label-lg rounded-full font-bold">Pro
+                                Member</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-sm mt-1">
+                            <span class="flex items-center gap-xs font-label-lg text-label-lg text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm" data-icon="mail">mail</span>
+                                sarah.m@example.com
+                            </span>
+                            <span class="w-1 h-1 bg-outline-variant rounded-full hidden md:block"></span>
+                            <span class="flex items-center gap-xs font-label-lg text-label-lg text-on-surface-variant">
+                                <span class="material-symbols-outlined text-sm" data-icon="call">call</span> +1 (555)
+                                012-3456
+                            </span>
+                        </div>
+                    </div>
+                </div>
+                <div class="flex gap-sm">
+                    <button
+                        onclick="alert('You have no new notifications. Bruno & Bella\'s medical histories are fully up to date!')"
+                        class="p-3 rounded-full bg-white shadow-sm hover:shadow-md text-on-surface-variant active:scale-95 transition-all">
+                        <span class="material-symbols-outlined" data-icon="notifications">notifications</span>
+                    </button>
+                </div>
+            </header>
+
+            <!-- Bento Grid Layout -->
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-md items-start">
+                <!-- Pet Detail Card (Large Section) -->
+                <section class="lg:col-span-8 bento-card p-md relative overflow-hidden">
+                    <div
+                        class="absolute top-0 right-0 w-32 h-32 bg-primary-container opacity-10 rounded-bl-full pointer-events-none">
+                    </div>
+                    <div class="flex flex-col md:flex-row gap-lg">
+                        <div class="w-full md:w-64 h-80 rounded-2xl overflow-hidden shadow-sm flex-shrink-0">
+                            <img class="w-full h-full object-cover" alt="Bella Golden Retriever"
+                                src="https://lh3.googleusercontent.com/aida-public/AB6AXuAXQT9HujF4PhQa4-8IRBHA306LViOXuciklIV0pSUezhjonaV9Wgz9TuM_b_Gfe9NEyeRbvsqoJ0pcLBQEbgoZDFjTlOLrUqRVhR90b2kS9KYVBfIsEk6YmuF7JZY3poXpgOrAXoyokI0Z40byNw0L_rJ_HlfKA-gTJeQnAhhyHXK-fPjE7mIYLgLUoX_vYldqmvnRblGMNP6Tfk-QlFQDl-WQG4aL3xgMgJPr-_wqp2rEwzzK4f5jp9elSNgYZ6Q0u0WElJ5IiI8" />
+                        </div>
+                        <div class="flex-grow">
+                            <div class="flex justify-between items-start">
+                                <div>
+                                    <div class="flex items-center gap-sm">
+                                        <h3 class="font-headline-md text-headline-md text-primary font-bold">Bella</h3>
+                                        <span
+                                            class="px-3 py-1 bg-tertiary-fixed text-on-tertiary-fixed font-label-lg text-label-lg rounded-full font-bold">Healthy</span>
+                                    </div>
+                                    <p class="font-body-md text-body-md text-on-surface-variant mt-1">Golden Retriever •
+                                        3 Years Old</p>
+                                </div>
+                                <button onclick="editProfile()"
+                                    class="text-primary font-label-lg text-label-lg hover:underline font-bold">Edit
+                                    Profile</button>
+                            </div>
+                            <div class="mt-lg grid grid-cols-2 gap-sm">
+                                <div class="p-sm bg-surface-container rounded-xl">
+                                    <p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Weight
+                                    </p>
+                                    <p class="font-headline-md text-headline-md text-on-surface font-bold">28.5 <span
+                                            class="text-label-lg">kg</span></p>
+                                </div>
+                                <div class="p-sm bg-surface-container rounded-xl">
+                                    <p class="font-label-sm text-label-sm text-outline uppercase tracking-wider">Next
+                                        Vaccine</p>
+                                    <p class="font-headline-md text-headline-md text-on-surface font-bold">Nov 12</p>
+                                </div>
+                            </div>
+                            <div class="mt-lg">
+                                <h4
+                                    class="font-label-lg text-label-lg text-on-surface flex items-center gap-xs font-bold">
+                                    <span class="material-symbols-outlined text-sm"
+                                        data-icon="history_edu">history_edu</span> Medical History Summary
+                                </h4>
+                                <ul class="mt-sm space-y-2">
+                                    <li
+                                        class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+                                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        Annual wellness exam completed (Aug 2026)
+                                    </li>
+                                    <li
+                                        class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+                                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        Rabies &amp; DHPP Booster up to date
+                                    </li>
+                                    <li
+                                        class="flex items-center gap-sm text-body-md font-body-md text-on-surface-variant">
+                                        <span class="w-2 h-2 rounded-full bg-primary"></span>
+                                        No known allergies reported
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Upcoming Bookings (Tall Section) -->
+                <section class="lg:col-span-4 bento-card p-md flex flex-col h-full self-stretch">
+                    <div class="flex justify-between items-center mb-md">
+                        <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Upcoming</h3>
+                        <span class="material-symbols-outlined text-primary-container"
+                            data-icon="calendar_month">calendar_month</span>
+                    </div>
+                    <div class="space-y-sm flex-1 overflow-y-auto pr-2 custom-scrollbar max-h-[300px] md:max-h-[380px]"
+                        id="upcoming-bookings-list">
+                        <!-- Will be dynamically populated by JS -->
+                    </div>
+                </section>
+
+                <!-- Past Bookings / Records (Wide Section) -->
+                <section class="lg:col-span-12 bento-card p-md overflow-hidden mt-md">
+                    <div class="flex justify-between items-center mb-lg">
+                        <h3 class="font-headline-md text-headline-md text-on-surface font-bold">Recent Visit Records
+                        </h3>
+                        <div class="flex gap-sm">
+                            <div onclick="alert('Filter by category: Vaccines, Grooming, ER summaries.')"
+                                class="flex items-center gap-xs px-4 py-2 bg-surface-container rounded-full cursor-pointer">
+                                <span class="font-label-lg text-label-lg text-on-surface-variant">All Records</span>
+                                <span class="material-symbols-outlined text-lg"
+                                    data-icon="expand_more">expand_more</span>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="overflow-x-auto">
+                        <table class="w-full text-left">
+                            <thead>
+                                <tr class="border-b border-surface-container-highest">
+                                    <th
+                                        class="py-4 font-label-lg text-label-lg text-outline uppercase tracking-wider font-bold">
+                                        Date</th>
+                                    <th
+                                        class="py-4 font-label-lg text-label-lg text-outline uppercase tracking-wider font-bold">
+                                        Service</th>
+                                    <th
+                                        class="py-4 font-label-lg text-label-lg text-outline uppercase tracking-wider font-bold">
+                                        Provider</th>
+                                    <th
+                                        class="py-4 font-label-lg text-label-lg text-outline uppercase tracking-wider font-bold">
+                                        Notes</th>
+                                    <th
+                                        class="py-4 font-label-lg text-label-lg text-outline uppercase tracking-wider text-right font-bold">
+                                        Action</th>
+                                </tr>
+                            </thead>
+                            <tbody class="divide-y divide-surface-container-high" id="past-visits-table-body">
+                                <!-- Dynamic visits -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+
+            <!-- Dashboard Footer -->
+            <footer
+                class="mt-xl py-lg border-t border-surface-container-highest flex flex-col md:flex-row justify-between items-center gap-md">
+                <div class="flex flex-col md:flex-row items-center gap-md">
+                    <span onclick="window.location.href='index.html'"
+                        class="font-headline-md text-headline-md text-primary cursor-pointer font-bold">Kindred
+                        Paws</span>
+                    <p class="font-label-lg text-label-lg text-on-surface-variant">© 2026 Kindred Paws. All rights
+                        reserved.</p>
+                </div>
+                <div class="flex gap-md">
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary" href="#">Privacy
+                        Policy</a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary" href="#">Terms of
+                        Service</a>
+                    <a class="font-label-lg text-label-lg text-on-surface-variant hover:text-primary"
+                        href="guide.html?chat=true">About Our AI</a>
+                </div>
+            </footer>
+        </main>
+
+        <!-- Floating Action Button for Mobile -->
+        <button onclick="window.location.href='booking.html'"
+            class="md:hidden fixed bottom-6 right-6 w-14 h-14 bg-primary text-white rounded-full shadow-lg flex items-center justify-center active:scale-90 transition-transform z-[100]">
+            <span class="material-symbols-outlined text-white" data-icon="add">add</span>
+        </button>
+
+        <script>
+            // 1. Initial State load & dynamic UI rendering
+            function renderDashboard() {
+                if (!window.KP_State) return;
+
+                // A. Load membership badge
+                const currentTier = window.KP_State.getMembership();
+                const badge = document.getElementById('user-membership-badge');
+                if (badge) {
+                    badge.innerText = `${currentTier} Member`;
+                    if (currentTier === 'Basic') {
+                        badge.className = "px-3 py-0.5 bg-surface-container-highest text-on-surface-variant font-label-lg text-label-lg rounded-full font-bold";
+                    } else if (currentTier === 'Pro') {
+                        badge.className = "px-3 py-0.5 bg-primary/10 text-primary font-label-lg text-label-lg rounded-full font-bold";
+                    } else {
+                        badge.className = "px-3 py-0.5 bg-secondary/10 text-secondary font-label-lg text-label-lg rounded-full font-bold";
+                    }
+                }
+
+                // B. Render Upcoming Bookings
+                const bookingsList = document.getElementById('upcoming-bookings-list');
+                const appointments = window.KP_State.getAppointments();
+
+                bookingsList.innerHTML = '';
+
+                if (appointments.length === 0) {
+                    bookingsList.innerHTML = `
+                <p class="text-sm text-on-surface-variant italic text-center p-md">No upcoming appointments booked.</p>
+            `;
+                } else {
+                    appointments.forEach(apt => {
+                        const div = document.createElement('div');
+                        div.className = "p-sm border border-surface-container-highest rounded-2xl bg-surface-bright group hover:bg-primary-container hover:text-white transition-all cursor-pointer";
+
+                        // Color category tag
+                        let bgBadge = "bg-surface-container-highest text-on-surface-variant";
+                        if (apt.type.toLowerCase().includes('groom')) bgBadge = "bg-secondary-fixed text-on-secondary-fixed";
+                        else if (apt.type.toLowerCase().includes('check')) bgBadge = "bg-primary-container text-on-primary-container text-white";
+                        else if (apt.type.toLowerCase().includes('vacc')) bgBadge = "bg-tertiary-fixed text-on-tertiary-fixed";
+
+                        div.innerHTML = `
+                    <div class="flex justify-between items-start mb-2">
+                        <span class="font-label-lg text-label-lg ${bgBadge} px-2 py-0.5 rounded">${apt.type}</span>
+                        <span class="text-label-sm font-label-sm text-on-surface-variant group-hover:text-white/80">${apt.dateTime}</span>
+                    </div>
+                    <p class="font-headline-md text-headline-md text-primary group-hover:text-white font-bold">${apt.title}</p>
+                    <p class="font-body-md text-body-md text-on-surface-variant group-hover:text-white/90">${apt.provider}</p>
+                `;
+
+                        div.addEventListener('click', () => {
+                            alert(`Appointment Detail:\n\nType: ${apt.type}\nTitle: ${apt.title}\nProvider: ${apt.provider}\nTime: ${apt.dateTime}\nNotes: ${apt.notes}`);
+                        });
+
+                        bookingsList.appendChild(div);
+                    });
+                }
+
+                // Add the booking empty/placeholder box at the end
+                const addBox = document.createElement('div');
+                addBox.className = "flex flex-col items-center justify-center p-lg border-2 border-dashed border-surface-container-highest rounded-2xl cursor-pointer hover:border-primary transition-all";
+                addBox.innerHTML = `
+            <span class="material-symbols-outlined text-4xl text-outline-variant mb-2" data-icon="add_circle">add_circle</span>
+            <p class="font-label-lg text-label-lg text-on-surface-variant">Add Booking</p>
+        `;
+                addBox.addEventListener('click', () => {
+                    window.location.href = 'booking.html';
+                });
+                bookingsList.appendChild(addBox);
+
+                // C. Render Past Visits Table
+                const visitsBody = document.getElementById('past-visits-table-body');
+                const pastVisits = window.KP_State.getPastVisits();
+
+                visitsBody.innerHTML = '';
+
+                pastVisits.forEach(visit => {
+                    const tr = document.createElement('tr');
+                    tr.className = "hover:bg-surface-container-low transition-colors group";
+
+                    // Icon type
+                    let icon = "stethoscope";
+                    let colorClass = "bg-tertiary-container/20 text-tertiary";
+                    if (visit.type === 'vaccines') {
+                        icon = "vaccines";
+                        colorClass = "bg-primary/10 text-primary";
+                    } else if (visit.type === 'content_cut') {
+                        icon = "content_cut";
+                        colorClass = "bg-secondary-container/20 text-secondary";
+                    }
+
+                    tr.innerHTML = `
+                <td class="py-4 font-body-md text-body-md">${visit.date}</td>
+                <td class="py-4">
+                    <div class="flex items-center gap-sm">
+                        <div class="w-8 h-8 rounded-full ${colorClass} flex items-center justify-center">
+                            <span class="material-symbols-outlined text-sm">${icon}</span>
+                        </div>
+                        <span class="font-body-md text-body-md font-bold">${visit.service}</span>
+                    </div>
+                </td>
+                <td class="py-4 font-body-md text-body-md">${visit.provider}</td>
+                <td class="py-4 font-body-md text-body-md text-on-surface-variant">${visit.notes}</td>
+                <td class="py-4 text-right">
+                    <button onclick="handleReportClick('${visit.service}', ${visit.hasReport})" class="text-primary font-label-lg text-label-lg hover:underline flex items-center gap-xs justify-end ml-auto font-bold">
+                        <span class="material-symbols-outlined text-lg">${visit.hasReport ? 'download' : 'visibility'}</span> ${visit.hasReport ? 'Report' : 'View'}
+                    </button>
+                </td>
+            `;
+                    visitsBody.appendChild(tr);
+                });
+            }
+
+            window.addEventListener('DOMContentLoaded', () => {
+                renderDashboard();
+            });
+
+            // 2. Report and Logout Actions
+            function handleReportClick(service, hasReport) {
+                if (hasReport) {
+                    alert(`Initiating download for medical report: ${service}...`);
+                } else {
+                    alert(`Opening digital record details for: ${service}`);
+                }
+            }
+
+            function editProfile() {
+                alert("Edit Profile clicked! You can change Sarah Mitchell's email or phone number in your account settings.");
+            }
+
+            function logoutUser() {
+                const confirmLogout = confirm("Are you sure you want to log out?");
+                if (confirmLogout) {
+                    localStorage.clear();
+                    alert("Logged Out successfully! Returning to home page.");
+                    window.location.href = "index.html";
+                }
+            }
+        </script>
+    </div>
+</body>
+
+</html>

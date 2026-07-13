@@ -1,0 +1,912 @@
+﻿<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Pet Care Guide | PawPal</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@600;700&family=Nunito+Sans:wght@400;700;800&family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Nunito+Sans:wght@100..900&family=Quicksand:wght@100..900&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "primary-fixed-dim": "#5dd9d0",
+                    "inverse-primary": "#5dd9d0",
+                    "surface-variant": "#e1e3e4",
+                    "on-tertiary-fixed-variant": "#733600",
+                    "on-tertiary-container": "#783901",
+                    "surface-tint": "#006a65",
+                    "secondary": "#735c00",
+                    "surface-container": "#edeeef",
+                    "surface-dim": "#d9dadb",
+                    "on-surface": "#191c1d",
+                    "on-secondary-fixed": "#241a00",
+                    "secondary-container": "#fcd664",
+                    "on-secondary": "#ffffff",
+                    "surface-container-high": "#e7e8e9",
+                    "error-container": "#ffdad6",
+                    "tertiary": "#914c16",
+                    "on-error": "#ffffff",
+                    "primary-container": "#4ecdc4",
+                    "tertiary-container": "#ffa568",
+                    "on-surface-variant": "#3d4948",
+                    "on-tertiary": "#ffffff",
+                    "primary-fixed": "#7cf6ec",
+                    "inverse-surface": "#2e3132",
+                    "surface-container-highest": "#e1e3e4",
+                    "on-secondary-container": "#745c00",
+                    "on-background": "#191c1d",
+                    "surface-container-low": "#f3f4f5",
+                    "on-tertiary-fixed": "#311300",
+                    "surface-bright": "#f8f9fa",
+                    "secondary-fixed": "#ffe088",
+                    "background": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#574500",
+                    "on-primary-fixed-variant": "#00504c",
+                    "tertiary-fixed-dim": "#ffb688",
+                    "on-primary-fixed": "#00201e",
+                    "secondary-fixed-dim": "#e7c353",
+                    "outline-variant": "#bcc9c7",
+                    "outline": "#6c7a78",
+                    "on-primary": "#ffffff",
+                    "surface": "#f8f9fa",
+                    "inverse-on-surface": "#f0f1f2",
+                    "tertiary-fixed": "#ffdbc7",
+                    "primary": "#006a65",
+                    "on-primary-container": "#00544f",
+                    "surface-container-lowest": "#ffffff",
+                    "error": "#ba1a1a",
+                    "on-error-container": "#93000a"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "container-max": "1200px",
+                    "margin-mobile": "16px",
+                    "xs": "4px",
+                    "base": "8px",
+                    "gutter": "24px",
+                    "xl": "80px",
+                    "lg": "48px",
+                    "sm": "12px",
+                    "md": "24px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Quicksand"],
+                    "headline-lg-mobile": ["Quicksand"],
+                    "body-sm": ["Nunito Sans"],
+                    "body-md": ["Nunito Sans"],
+                    "body-lg": ["Nunito Sans"],
+                    "headline-lg": ["Quicksand"],
+                    "label-caps": ["Nunito Sans"],
+                    "headline-sm": ["Quicksand"],
+                    "label-bold": ["Nunito Sans"]
+            },
+            "fontSize": {
+                    "headline-md": ["24px", {"lineHeight": "1.3", "fontWeight": "600"}],
+                    "headline-lg-mobile": ["26px", {"lineHeight": "1.2", "fontWeight": "700"}],
+                    "body-sm": ["14px", {"lineHeight": "1.5", "fontWeight": "400"}],
+                    "body-md": ["16px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "body-lg": ["18px", {"lineHeight": "1.6", "fontWeight": "400"}],
+                    "headline-lg": ["32px", {"lineHeight": "1.2", "letterSpacing": "-0.02em", "fontWeight": "700"}],
+                    "label-caps": ["12px", {"lineHeight": "1.2", "letterSpacing": "0.05em", "fontWeight": "800"}],
+                    "headline-sm": ["20px", {"lineHeight": "1.4", "fontWeight": "600"}],
+                    "label-bold": ["14px", {"lineHeight": "1.2", "letterSpacing": "0.01em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .squishy-shadow {
+            box-shadow: 0 10px 30px -5px rgba(78, 205, 196, 0.12);
+        }
+        .category-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 15px 40px -10px rgba(78, 205, 196, 0.2);
+        }
+        .custom-scrollbar::-webkit-scrollbar {
+            height: 4px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: #bcc9c7;
+            border-radius: 10px;
+        }
+    </style>
+</head>
+<body class="bg-background text-on-background font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- Top Navigation Bar -->
+    <!-- TopNavBar -->
+    <div class="lm-nav-root">
+      <nav id="lmNavbar">
+        <a href="index.html" class="logo">
+          <span class="logo-dot"></span>
+          <span class="material-symbols-outlined text-primary text-3xl" style="font-variation-settings: 'FILL' 1; margin-right: -4px;">pets</span>
+          PawPal
+        </a>
+
+        <ul class="links" id="lmLinks">
+          <span class="pill-indicator" id="lmPillIndicator"></span>
+          <li><a href="index.html" data-page="index.html">Home</a></li>
+          <li><a href="booking.html" data-page="booking.html">Booking</a></li>
+          <li><a href="dashboard.html" data-page="dashboard.html">Dashboard</a></li>
+          <li><a href="membership.html" data-page="membership.html">Membership</a></li>
+          <li><a href="guide.html" data-page="guide.html">Guide</a></li>
+        </ul>
+
+        <div class="actions">
+          <button onclick="window.location.href='membership.html'" class="btn-cta">Join Now</button>
+          <button class="burger" id="lmBurger" aria-label="Menu">
+            <span></span><span></span><span></span>
+          </button>
+        </div>
+
+        <div class="mobile-menu" id="lmMobileMenu">
+          <ul>
+            <li><a href="index.html">Home</a></li>
+            <li><a href="booking.html">Booking</a></li>
+            <li><a href="dashboard.html">Dashboard</a></li>
+            <li><a href="membership.html">Membership</a></li>
+            <li><a href="guide.html">Guide</a></li>
+          </ul>
+        </div>
+      </nav>
+    </div>
+<main class="max-w-container-max mx-auto px-margin-mobile md:px-xl py-lg">
+<!-- Hero Section -->
+<section class="relative overflow-hidden rounded-[32px] bg-primary-container/10 p-md md:p-xl mb-xl border border-primary-container/20">
+<div class="relative z-10 grid md:grid-cols-2 gap-lg items-center">
+<div>
+<span class="inline-block px-md py-1 bg-secondary-container text-on-secondary-container rounded-full font-label-caps mb-md uppercase tracking-widest">Knowledge Hub</span>
+<h1 class="font-headline-lg text-headline-lg md:text-5xl text-on-surface mb-md">Master the Art of <span class="text-primary">Happy Paws</span></h1>
+<p class="font-body-lg text-on-surface-variant mb-lg leading-relaxed">Everything you need to know about raising a healthy, joyful companion. From first steps to senior care, we've got you covered.</p>
+<div class="relative group max-w-md">
+<span class="material-symbols-outlined absolute left-4 top-1/2 -translate-y-1/2 text-outline group-focus-within:text-primary transition-colors">search</span>
+<input class="w-full pl-12 pr-6 py-4 bg-surface border-outline-variant rounded-2xl focus:ring-2 focus:ring-primary focus:border-transparent outline-none transition-all shadow-sm" placeholder="Search for training, food, or health tips..." type="text"/>
+</div>
+</div>
+<div class="hidden md:block relative">
+<div class="absolute -top-12 -right-12 w-64 h-64 bg-tertiary-container/30 rounded-full blur-3xl"></div>
+<img class="rounded-[24px] squishy-shadow w-full h-[400px] object-cover relative z-10 border-4 border-surface" data-alt="A high-quality lifestyle photograph of a happy Golden Retriever sitting next to a stack of books and a stethoscope on a clean white rug. The room is flooded with warm, natural sunlight, creating a bright and welcoming atmosphere. The color palette uses soft teals and warm yellows, matching a premium pet care brand identity. Soft-focus background shows a modern, minimalist living room." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDhR2S_9Ue08f66sNewscG5iQaOJSb47d-_jXsjspmoYh1-0QHEBeXelqStTOKRc2C1gVAEh8Usi2qnnktDmvnovT9rXefo2CnfZ8Y_19NuXTfvkGdITDnVsP5eZdUmx_Xuim5mNfy-mjMsKs2C1Pbab0ax3q4HUiww1OvNSSETMLGoq2H5DSdIp6eMr-z6YYN6zEE3yYoZvP0CWPn3HXHjz32h1fSxXPLjRW739ZkpdlvCa344c7-FxxYIWmw6tsqRKAeAXI5NHZHe"/>
+</div>
+</div>
+</section>
+<!-- Categories Bento Grid -->
+<section class="mb-xl">
+<div class="flex items-end justify-between mb-lg">
+<div>
+<h2 class="font-headline-lg text-headline-lg text-on-surface">Browse by Topic</h2>
+<p class="text-on-surface-variant font-body-md">Curated guides for every aspect of pet life.</p>
+</div>
+<button class="text-primary font-label-bold flex items-center gap-xs hover:underline">View All <span class="material-symbols-outlined text-[18px]">arrow_forward</span></button>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-4 gap-gutter">
+<!-- Nutrition -->
+<div class="category-card group cursor-pointer bg-surface border border-outline-variant/30 rounded-[28px] p-md transition-all">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">restaurant</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Nutrition</h3>
+<p class="text-on-surface-variant text-body-sm mb-md">Dietary needs, meal prep, and treats for every breed.</p>
+<span class="text-primary font-label-bold text-sm">124 Articles</span>
+</div>
+<!-- Training -->
+<div class="category-card group cursor-pointer bg-surface border border-outline-variant/30 rounded-[28px] p-md transition-all">
+<div class="w-14 h-14 rounded-2xl bg-primary-container/20 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-primary text-3xl">sports_baseball</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Training</h3>
+<p class="text-on-surface-variant text-body-sm mb-md">Obedience, socializing, and behavioral science.</p>
+<span class="text-primary font-label-bold text-sm">85 Articles</span>
+</div>
+<!-- Health -->
+<div class="category-card group cursor-pointer bg-surface border border-outline-variant/30 rounded-[28px] p-md transition-all">
+<div class="w-14 h-14 rounded-2xl bg-secondary-container/20 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-secondary text-3xl">medical_services</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Health</h3>
+<p class="text-on-surface-variant text-body-sm mb-md">Veterinary advice, symptoms, and preventive care.</p>
+<span class="text-primary font-label-bold text-sm">210 Articles</span>
+</div>
+<!-- Grooming -->
+<div class="category-card group cursor-pointer bg-surface border border-outline-variant/30 rounded-[28px] p-md transition-all">
+<div class="w-14 h-14 rounded-2xl bg-tertiary-container/20 flex items-center justify-center mb-md group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-tertiary text-3xl">content_cut</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm mb-xs">Grooming</h3>
+<p class="text-on-surface-variant text-body-sm mb-md">Coat maintenance, nail clipping, and hygiene.</p>
+<span class="text-primary font-label-bold text-sm">56 Articles</span>
+</div>
+</div>
+</section>
+<!-- Expert Tips Section (Asymmetric) -->
+<section class="mb-xl grid md:grid-cols-12 gap-gutter items-center">
+<div class="md:col-span-5">
+<div class="bg-surface-container-low border border-outline-variant p-lg rounded-[40px]">
+<span class="material-symbols-outlined text-secondary text-5xl mb-md" style="font-variation-settings: 'FILL' 1;">stars</span>
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-md">Expert Tips of the Week</h2>
+<p class="text-on-surface-variant font-body-md mb-lg">Direct insights from our certified veterinary behaviorists and nutritionists to improve your pet's life today.</p>
+<ul class="space-y-md">
+<li class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">1</div>
+<p class="text-on-surface">Consistent feeding times reduce anxiety in rescue dogs.</p>
+</li>
+<li class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">2</div>
+<p class="text-on-surface">Interactive puzzles can burn as much energy as a 20-min walk.</p>
+</li>
+<li class="flex gap-md">
+<div class="flex-shrink-0 w-8 h-8 rounded-full bg-primary text-on-primary flex items-center justify-center font-bold text-sm">3</div>
+<p class="text-on-surface">Winter paw care: wash salt off immediately after walks.</p>
+</li>
+</ul>
+</div>
+</div>
+<div class="md:col-span-7 grid grid-cols-2 gap-gutter">
+<div class="space-y-gutter">
+<div class="bg-primary-container p-md rounded-[32px] text-on-primary-container h-48 flex flex-col justify-end transition-transform hover:scale-[1.02] cursor-pointer">
+<h4 class="font-headline-sm text-headline-sm leading-tight">Puppy Onboarding Checklist</h4>
+<p class="text-sm opacity-90 mt-2">By Dr. Sarah Jenkins</p>
+</div>
+<div class="bg-surface border border-outline-variant rounded-[32px] overflow-hidden group cursor-pointer shadow-sm hover:shadow-md transition-all">
+<div class="h-32 bg-cover bg-center group-hover:scale-105 transition-transform duration-500" data-alt="A professional close-up of a small cat sitting inside a modern pet carrier. The lighting is soft and neutral, conveying a safe and stress-free travel environment. The colors include pale greys and subtle pops of primary teal. The aesthetic is clean and educational, focusing on the quality of the carrier and the comfort of the animal." style="background-image: url('https://lh3.googleusercontent.com/aida-public/AB6AXuBvi7C56kLHbjITA_PXrrQcro8xedtIHSUOANfBKsqOfgUBy16MSmsXyFfFVCsaDX7DLrjsiL3DaFDCxv9m1mqZqxyvoeXa0m6zI_XJsUFuBHSKBg1SAQDUprWN3GWkIYGWDc2rLp1BWLiz6O0UKfNmK2nlgMvaLYxQwlAXSLEJXWaY5IsuguWJvuMjNEpNq4l3nO1My0WdIp7MnYd2HlekdBiCEEXhYqVRuqBVn3cRfyxXOx1ahMV_54dhVqwhD9vVOpFb2kWgdfRB')"></div>
+<div class="p-base">
+<h4 class="font-label-bold text-on-surface">Stress-free Travel Tips</h4>
+</div>
+</div>
+</div>
+<div class="space-y-gutter pt-lg">
+<div class="bg-secondary-container p-md rounded-[32px] text-on-secondary-container h-64 flex flex-col justify-end transition-transform hover:scale-[1.02] cursor-pointer">
+<h4 class="font-headline-sm text-headline-sm leading-tight">Senior Pet Health: What to Watch</h4>
+<p class="text-sm opacity-90 mt-2">Essential Wellness</p>
+</div>
+<div class="bg-tertiary-fixed p-md rounded-[32px] text-on-tertiary-fixed flex flex-col justify-between items-start transition-transform hover:scale-[1.02] cursor-pointer">
+<span class="material-symbols-outlined">lightbulb</span>
+<h4 class="font-label-bold mt-md">Hydration Hacks</h4>
+</div>
+</div>
+</div>
+</section>
+<!-- Recent Articles List -->
+<section class="mb-xl">
+<h2 class="font-headline-lg text-headline-lg text-on-surface mb-lg">Latest Guides</h2>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-gutter">
+<!-- Article 1 -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden border border-outline-variant/30 hover:border-primary/40 transition-colors group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A top-down view of a colorful, healthy pet bowl filled with fresh vegetables, blueberries, and high-quality protein kibble. The setting is a minimalist, modern kitchen with white marble countertops. Soft morning light creates a fresh, healthy atmosphere. The style is professional food photography for a premium health-conscious pet brand." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDljED2-F1zx0KyQZuOXBv0xcUu4BdL-oDyc8xejpodUdw0XCWByCP4TfguxWAC0Za3Os8SdikrC3qxn-DtqQEI5McR-CvxahXQz2ySD2rM7fdiMp4tfNxBv57et_LzflGbBtaB-fAQq7C2Zd5svQOPlLT1z00fWo2ba9f8pqtMVB2u3PrK1Yh2z6mzYnt-s8qkrUG-1pXeh7s6cV3MIvRilXZETq2UnpvNSQ2_uHvEd7lwOFdSI43VZlyg4YOGS7y5Web-R925TGNB"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-label-bold text-primary">NUTRITION</span>
+</div>
+<div class="p-md">
+<div class="flex items-center gap-xs text-outline text-xs mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>May 12, 2024</span>
+<span class="mx-1">•</span>
+<span>8 min read</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm group-hover:text-primary transition-colors">Raw Food vs Kibble: The Ultimate Comparison</h3>
+<p class="text-on-surface-variant text-body-sm line-clamp-2">Deciding what to feed your pet can be overwhelming. We break down the science behind both diets to help you choose...</p>
+</div>
+</article>
+<!-- Article 2 -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden border border-outline-variant/30 hover:border-primary/40 transition-colors group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="An action-oriented photo of a Border Collie jumping to catch a bright yellow disc in a lush green park. The background is a soft blur of trees under a bright blue sky. The lighting is crisp and dynamic, capturing the motion blur of the grass and the intensity of the dog. The mood is energetic, joyful, and healthy." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDxGExTXhaIxRiobYxuCDP2thwQimD8Ef8JMKuug3fBzgMq2Mmad3eKIw6akNLBa63KrnML1TFphTzRo8YttESmgEV8WbyoRWpXfzPD2MfkbYzXBpn0Vm4Ph3D4idtwfd8RF78XAwzlCTG8WX8_o7_Z6aYLbjCjfR5jVtPsjv7jjDFMneTcQQjwu5zeTdKFo2Hxgi8BmQbC6R07Nap-wphI0bWpkBfetG8Gfe2nrCHngIZLkyVgi-bnnrep9y7yfhu0Bb72F0qNkkhL"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-label-bold text-primary">TRAINING</span>
+</div>
+<div class="p-md">
+<div class="flex items-center gap-xs text-outline text-xs mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>May 10, 2024</span>
+<span class="mx-1">•</span>
+<span>12 min read</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm group-hover:text-primary transition-colors">Positive Reinforcement: Why It Works</h3>
+<p class="text-on-surface-variant text-body-sm line-clamp-2">Learn the psychological principles that make positive reinforcement the most effective way to communicate with your dog.</p>
+</div>
+</article>
+<!-- Article 3 -->
+<article class="bg-surface-container-lowest rounded-[24px] overflow-hidden border border-outline-variant/30 hover:border-primary/40 transition-colors group">
+<div class="relative h-48 overflow-hidden">
+<img class="w-full h-full object-cover group-hover:scale-110 transition-transform duration-700" data-alt="A serene, high-key photograph of a tabby cat being gently brushed by a person's hand. The background is a soft, warm beige fabric. The focus is on the cat's relaxed expression and the fine texture of its fur. The lighting is ethereal and soft, emphasizing a bond of trust and comfort. Professional veterinary-lifestyle aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuA9qXej1_l5aDMe7jxd-7Y9VVnpuyb6rdQDrTi_cn9lnOywQ-5xxxuDIFQ2spw8A_i4UqZ-Bd9Uv0itBbbR7_n-8McGEbHK5StWd07YXQKfCBn5FjCAEZXrGotyt1A2oAoyv9hS87uS6nd3L_yCDFISQt6U8lXDEjxT__xhkFINj0Lv6vGjBGz--5_zXQBwKWxOsUnUTc4XEQ19jO6d67p8wG3kaiomRV1pcyNsgm7aJv_XfPEMrJQu7-tN2uItJXbHnKg-gepSsz17"/>
+<span class="absolute top-4 left-4 bg-white/90 backdrop-blur px-3 py-1 rounded-full text-xs font-label-bold text-primary">GROOMING</span>
+</div>
+<div class="p-md">
+<div class="flex items-center gap-xs text-outline text-xs mb-2">
+<span class="material-symbols-outlined text-[14px]">calendar_today</span>
+<span>May 08, 2024</span>
+<span class="mx-1">•</span>
+<span>5 min read</span>
+</div>
+<h3 class="font-headline-sm text-headline-sm text-on-surface mb-sm group-hover:text-primary transition-colors">The Secrets to a Shiny, Healthy Coat</h3>
+<p class="text-on-surface-variant text-body-sm line-clamp-2">Regular grooming isn't just about looks—it's essential for detecting health issues early. Here's our daily routine.</p>
+</div>
+</article>
+</div>
+</section>
+<!-- Newsletter / CTA -->
+<section class="bg-primary text-on-primary rounded-[40px] p-lg flex flex-col md:flex-row items-center justify-between gap-lg overflow-hidden relative">
+<div class="absolute -bottom-12 -left-12 w-64 h-64 bg-primary-fixed-dim/20 rounded-full blur-3xl"></div>
+<div class="relative z-10 max-w-xl">
+<h2 class="font-headline-lg text-headline-lg mb-sm">Never Miss a Paw Tip!</h2>
+<p class="text-primary-fixed/90 font-body-md">Join 50,000+ pet parents receiving our weekly guide to better pet parenting. Curated by vets, loved by pets.</p>
+</div>
+<div class="relative z-10 w-full md:w-auto">
+<form class="flex flex-col sm:flex-row gap-base">
+<input class="px-md py-4 rounded-2xl bg-white/10 border border-white/20 text-white placeholder:text-white/60 focus:outline-none focus:ring-2 focus:ring-white/50 w-full sm:w-64" placeholder="your@email.com" type="email"/>
+<button class="bg-secondary-container text-on-secondary-container font-label-bold px-lg py-4 rounded-2xl hover:bg-secondary transition-all active:scale-95 whitespace-nowrap">Subscribe Now</button>
+</form>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container dark:bg-surface-container-highest full-width rounded-t-xl mt-xl border-t border-outline-variant/30">
+<div class="w-full py-lg px-margin-mobile md:px-xl flex flex-col md:flex-row justify-between gap-gutter max-w-container-max mx-auto">
+<div class="max-w-xs">
+<div class="font-headline-sm text-headline-sm font-bold text-primary dark:text-inverse-primary mb-md">PawPal</div>
+<p class="font-body-sm text-on-surface-variant">Empowering pet parents with the knowledge and tools to provide a life full of health and happiness.</p>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-lg">
+<div class="flex flex-col gap-base">
+<span class="font-label-bold text-on-surface uppercase text-xs tracking-widest mb-sm">Explore</span>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Health Hub</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Nutrition</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Behavior</a>
+</div>
+<div class="flex flex-col gap-base">
+<span class="font-label-bold text-on-surface uppercase text-xs tracking-widest mb-sm">Company</span>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">About Us</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Privacy Policy</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Terms of Service</a>
+</div>
+<div class="flex flex-col gap-base">
+<span class="font-label-bold text-on-surface uppercase text-xs tracking-widest mb-sm">Support</span>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">Contact Us</a>
+<a class="font-body-sm text-on-surface-variant hover:text-secondary underline transition-all" href="#">FAQ</a>
+</div>
+</div>
+</div>
+<div class="max-w-container-max mx-auto px-margin-mobile md:px-xl py-md border-t border-outline-variant/20 flex justify-between items-center text-on-surface-variant font-body-sm">
+<span>© 2024 PawPal Care. All paws reserved.</span>
+<div class="flex gap-md">
+<span class="material-symbols-outlined text-md">face_nod</span>
+<span class="material-symbols-outlined text-md">share</span>
+</div>
+</div>
+</footer>
+<!-- Mobile Navigation Bar -->
+<nav class="md:hidden fixed bottom-0 left-0 right-0 bg-surface/90 backdrop-blur-lg border-t border-outline-variant/20 z-[60] flex justify-around items-center py-base px-sm">
+<a href="index.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">home</span>
+<span class="text-[10px] font-label-bold">Home</span>
+</a>
+<a href="booking.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">calendar_month</span>
+<span class="text-[10px] font-label-bold">Booking</span>
+</a>
+<a href="membership.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">card_membership</span>
+<span class="text-[10px] font-label-bold">Membership</span>
+</a>
+<a href="dashboard.html" class="nav-link mobile-nav-link flex flex-col items-center gap-xs text-on-surface-variant">
+<span class="material-symbols-outlined">person</span>
+<span class="text-[10px] font-label-bold">Profile</span>
+</a>
+</nav>
+
+<script>
+        // Smooth hover micro-interactions
+        document.querySelectorAll('.category-card').forEach(card => {
+            card.addEventListener('mouseenter', () => {
+                card.style.transform = 'translateY(-8px) scale(1.02)';
+            });
+            card.addEventListener('mouseleave', () => {
+                card.style.transform = 'translateY(0) scale(1)';
+            });
+        });
+
+        // Search bar focus effect
+        const searchInput = document.querySelector('input[type="text"]');
+        searchInput.addEventListener('focus', () => {
+            searchInput.parentElement.classList.add('scale-[1.02]');
+        });
+        searchInput.addEventListener('blur', () => {
+            searchInput.parentElement.classList.remove('scale-[1.02]');
+        });
+    </script>
+<script>
+// Shared JavaScript for Kindred Paws Website Unification
+// Manages common states: theme (dark/light), membership plan, and appointments list.
+
+(function () {
+    // Synchronously inject all layout, FOUC-prevention, and navbar styles
+    const style = document.createElement('style');
+    style.textContent = `
+      .material-symbols-outlined {
+        opacity: 0;
+        transition: opacity 0.25s ease;
+      }
+      body {
+        animation: lmFadeIn 0.3s ease-out forwards;
+      }
+      @keyframes lmFadeIn {
+        from { opacity: 0; transform: translateY(2px); }
+        to { opacity: 1; transform: translateY(0); }
+      }
+      .lm-nav-root {
+        --bg: #fbfaf6;
+        --bg-blur: rgba(251, 250, 246, 0.75);
+        --ink: #23221f;
+        --muted: #7a776d;
+        --accent: #ffe088;
+        --accent-soft: #fff3d1;
+        --line: #ece8de;
+        --pill: #f1efe6;
+        font-family: 'Quicksand', -apple-system, BlinkMacSystemFont, sans-serif;
+      }
+      .lm-nav-root * { box-sizing: border-box; }
+      .lm-nav-root nav {
+        position: sticky;
+        top: 0;
+        z-index: 100;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        padding: 16px 32px;
+        background: var(--bg-blur);
+        backdrop-filter: blur(10px);
+        -webkit-backdrop-filter: blur(10px);
+        border-bottom: 1px solid transparent;
+        transition: border-color 0.4s ease, box-shadow 0.4s ease, padding 0.3s ease;
+      }
+      .lm-nav-root nav.scrolled {
+        border-bottom: 1px solid var(--line);
+        box-shadow: 0 6px 24px rgba(35, 34, 31, 0.06);
+        padding: 10px 32px;
+      }
+      .lm-nav-root .logo {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-weight: 700;
+        font-size: 20px;
+        letter-spacing: -0.02em;
+        color: var(--ink);
+        text-decoration: none;
+        cursor: pointer;
+      }
+      .lm-nav-root .logo-dot {
+        width: 10px;
+        height: 10px;
+        border-radius: 50%;
+        background: var(--accent);
+        animation: lm-pulse 2.4s ease-in-out infinite;
+      }
+      @keyframes lm-pulse {
+        0%, 100% { transform: scale(1); box-shadow: 0 0 0 0 rgba(255, 224, 136, 0.6); }
+        50% { transform: scale(1.15); box-shadow: 0 0 0 6px rgba(255, 224, 136, 0); }
+      }
+      .lm-nav-root .links {
+        display: flex;
+        align-items: center;
+        gap: 4px;
+        position: relative;
+        list-style: none;
+        margin: 0;
+        padding: 6px;
+        background: var(--pill);
+        border-radius: 999px;
+        isolation: isolate;
+      }
+      .lm-nav-root .links li { position: static; }
+      .lm-nav-root .links a {
+        position: relative;
+        display: inline-block;
+        padding: 9px 18px;
+        color: var(--muted);
+        text-decoration: none;
+        font-size: 14.5px;
+        font-weight: 600;
+        border-radius: 999px;
+        z-index: 2;
+        transition: color 0.3s ease;
+      }
+      .lm-nav-root .links a:hover { color: var(--ink); }
+      .lm-nav-root .links a.active { color: var(--ink); }
+      .lm-nav-root .pill-indicator {
+        position: absolute;
+        top: 6px;
+        left: 6px;
+        height: calc(100% - 12px);
+        background: var(--accent);
+        border-radius: 999px;
+        z-index: 1;
+        transition: left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1);
+        box-shadow: 0 4px 14px rgba(255, 224, 136, 0.4);
+      }
+      .lm-nav-root .actions {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+      }
+      .lm-nav-root .btn-cta {
+        background: var(--ink);
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 999px;
+        font-size: 14.5px;
+        font-weight: 600;
+        cursor: pointer;
+        transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, background 0.25s ease, color 0.25s ease;
+      }
+      .lm-nav-root .btn-cta:hover {
+        background: var(--accent);
+        color: var(--ink);
+        transform: translateY(-2px) scale(1.05);
+        box-shadow: 0 8px 20px rgba(255, 224, 136, 0.45);
+      }
+      .lm-nav-root .btn-cta:active { transform: translateY(0) scale(0.98); }
+      .lm-nav-root .burger {
+        display: none;
+        flex-direction: column;
+        gap: 5px;
+        background: none;
+        border: none;
+        cursor: pointer;
+        padding: 8px;
+      }
+      .lm-nav-root .burger span {
+        width: 22px;
+        height: 2px;
+        background: var(--ink);
+        border-radius: 2px;
+        transition: transform 0.3s ease, opacity 0.3s ease;
+      }
+      .lm-nav-root .burger.open span:nth-child(1) { transform: translateY(7px) rotate(45deg); }
+      .lm-nav-root .burger.open span:nth-child(2) { opacity: 0; }
+      .lm-nav-root .burger.open span:nth-child(3) { transform: translateY(-7px) rotate(-45deg); }
+      .lm-nav-root .mobile-menu {
+        display: none;
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+        overflow: hidden;
+        max-height: 0;
+        transition: max-height 0.4s ease;
+      }
+      .lm-nav-root .mobile-menu.open { max-height: 320px; }
+      .lm-nav-root .mobile-menu ul {
+        list-style: none;
+        margin: 0;
+        padding: 12px 24px 20px;
+        display: flex;
+        flex-direction: column;
+      }
+      .lm-nav-root .mobile-menu li {
+        opacity: 0;
+        transform: translateY(-8px);
+        transition: opacity 0.35s ease, transform 0.35s ease;
+      }
+      .lm-nav-root .mobile-menu.open li { opacity: 1; transform: translateY(0); }
+      .lm-nav-root .mobile-menu.open li:nth-child(1) { transition-delay: 0.05s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(2) { transition-delay: 0.1s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(3) { transition-delay: 0.15s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(4) { transition-delay: 0.2s; }
+      .lm-nav-root .mobile-menu.open li:nth-child(5) { transition-delay: 0.25s; }
+      .lm-nav-root .mobile-menu a {
+        display: block;
+        padding: 12px 4px;
+        color: var(--ink);
+        text-decoration: none;
+        font-size: 16px;
+        font-weight: 500;
+        border-bottom: 1px solid var(--line);
+      }
+      @media (max-width: 760px) {
+        .lm-nav-root .links { display: none; }
+        .lm-nav-root .burger { display: flex; }
+        .lm-nav-root .mobile-menu { display: block; }
+      }
+    `;
+    document.head.appendChild(style);
+
+    // 1. Initial State Setup
+    const defaultAppointments = [
+        {
+            id: 'apt-1',
+            type: 'Grooming',
+            title: 'Full Spa Treatment',
+            provider: 'Sarah W.',
+            dateTime: 'Oct 24, 10:30 AM',
+            notes: 'Trimmed nails, coat de-shedded.',
+            date: 'Oct 24, 2026'
+        },
+        {
+            id: 'apt-2',
+            type: 'Checkup',
+            title: 'Dental Cleaning',
+            provider: 'Main Street Clinic',
+            dateTime: 'Nov 05, 02:00 PM',
+            notes: 'Routine cleaning and plaque removal.',
+            date: 'Nov 05, 2026'
+        }
+    ];
+
+    const defaultPastVisits = [
+        {
+            date: 'Sept 12, 2026',
+            type: 'vaccines',
+            service: 'Annual Vaccination',
+            provider: 'Dr. James Peterson',
+            notes: 'Excellent vitals, heart rate normal.',
+            hasReport: true
+        },
+        {
+            date: 'Aug 05, 2026',
+            type: 'content_cut',
+            service: 'Summer Grooming',
+            provider: 'Paws & Claws Spa',
+            notes: 'Trimmed nails, coat de-shedded.',
+            hasReport: false
+        },
+        {
+            date: 'May 21, 2026',
+            type: 'stethoscope',
+            service: 'Emergency Consultation',
+            provider: 'Night Owl ER',
+            notes: 'Mild upset stomach. Recovery fast.',
+            hasReport: true
+        }
+    ];
+
+    if (!localStorage.getItem('kp_appointments')) {
+        localStorage.setItem('kp_appointments', JSON.stringify(defaultAppointments));
+    }
+    if (!localStorage.getItem('kp_past_visits')) {
+        localStorage.setItem('kp_past_visits', JSON.stringify(defaultPastVisits));
+    }
+    if (!localStorage.getItem('kp_membership')) {
+        localStorage.setItem('kp_membership', 'Basic');
+    }
+    if (!localStorage.getItem('kp_savings')) {
+        localStorage.setItem('kp_savings', '120.00'); // Initial savings
+    }
+
+    // 2. Theme Management
+    function initTheme() {
+        const theme = 'light';
+        document.documentElement.className = theme;
+        updateThemeToggleIcons(theme);
+    }
+
+    function toggleTheme() {
+        const current = localStorage.getItem('kp_theme') || 'light';
+        const next = current === 'light' ? 'dark' : 'light';
+        localStorage.setItem('kp_theme', next);
+        document.documentElement.className = next;
+        updateThemeToggleIcons(next);
+    }
+
+    function updateThemeToggleIcons(theme) {
+        const icons = document.querySelectorAll('[data-icon="settings"]');
+        icons.forEach(el => {
+            el.innerHTML = theme === 'light' ? 'dark_mode' : 'light_mode';
+            el.title = theme === 'light' ? 'Switch to Dark Mode' : 'Switch to Light Mode';
+            el.style.cursor = 'pointer';
+        });
+    }
+
+
+    function injectNavbar() {
+        const nav = document.getElementById('lmNavbar');
+        if (!nav) return;
+        const links = document.querySelectorAll('#lmLinks a');
+        const pill = document.getElementById('lmPillIndicator');
+        const linksContainer = document.getElementById('lmLinks');
+        const burger = document.getElementById('lmBurger');
+        const mobileMenu = document.getElementById('lmMobileMenu');
+
+        function movePill(el) {
+            const containerRect = linksContainer.getBoundingClientRect();
+            const linkRect = el.getBoundingClientRect();
+            pill.style.left = (linkRect.left - containerRect.left) + 'px';
+            pill.style.width = linkRect.width + 'px';
+        }
+
+        function initPill() {
+            const path = window.location.pathname;
+            const pageName = path.split("/").pop() || 'index.html';
+
+            let active = null;
+            links.forEach(link => {
+                const page = link.getAttribute('data-page');
+                if (page === pageName || (pageName === '' && page === 'index.html')) {
+                    link.classList.add('active');
+                    active = link;
+                } else {
+                    link.classList.remove('active');
+                }
+            });
+
+            if (!active) return;
+            pill.style.transition = 'none';
+            movePill(active);
+            requestAnimationFrame(() => {
+                pill.style.transition = 'left 0.35s cubic-bezier(0.65, 0, 0.35, 1), width 0.35s cubic-bezier(0.65, 0, 0.35, 1)';
+            });
+        }
+
+        window.addEventListener('scroll', () => {
+            nav.classList.toggle('scrolled', window.scrollY > 10);
+        });
+
+        burger.addEventListener('click', () => {
+            burger.classList.toggle('open');
+            mobileMenu.classList.toggle('open');
+        });
+
+        window.addEventListener('resize', initPill);
+        initPill();
+    }
+
+    // Bind events on load
+    window.addEventListener('DOMContentLoaded', () => {
+        initTheme();
+        injectNavbar();
+
+        // Fade in material icons once fonts are downloaded to prevent unstyled text flashes
+        const icons = document.querySelectorAll('.material-symbols-outlined');
+        if (document.fonts) {
+            document.fonts.ready.then(() => {
+                icons.forEach(el => el.style.opacity = '1');
+            });
+        } else {
+            icons.forEach(el => el.style.opacity = '1');
+        }
+
+        const settingsIcons = document.querySelectorAll('[data-icon="settings"]');
+        settingsIcons.forEach(el => {
+            el.addEventListener('click', (e) => {
+                e.preventDefault();
+                toggleTheme();
+            });
+        });
+
+        // 3. Mobile Hamburger Menu Toggle
+        const menuBtn = document.getElementById('mobile-menu-btn');
+        const menuDrawer = document.getElementById('mobile-menu-drawer');
+        if (menuBtn && menuDrawer) {
+            menuBtn.addEventListener('click', () => {
+                menuDrawer.classList.toggle('hidden');
+                const isHidden = menuDrawer.classList.contains('hidden');
+                menuBtn.innerHTML = isHidden ?
+                    '<span class="material-symbols-outlined text-3xl">menu</span>' :
+                    '<span class="material-symbols-outlined text-3xl">close</span>';
+            });
+        }
+
+        // 4. Active Link Highlight
+        const path = window.location.pathname;
+        const pageName = path.split("/").pop();
+
+        const navLinks = document.querySelectorAll('.nav-link, aside nav a');
+        navLinks.forEach(link => {
+            const href = link.getAttribute('href');
+            if (href) {
+                const linkPage = href.split('/').pop();
+                if (linkPage === pageName || (pageName === '' && linkPage === 'index.html')) {
+                    link.classList.remove('text-on-surface-variant', 'dark:text-outline-variant');
+                    link.classList.add('text-primary', 'dark:text-primary-fixed-dim', 'font-bold');
+
+                    // Desktop active line indicator
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('border-b-2', 'border-primary', 'dark:border-primary-fixed-dim', 'pb-1');
+                    } else if (link.classList.contains('mobile-nav-link')) {
+                        link.classList.add('bg-primary/5', 'px-3', 'py-1', 'rounded-lg');
+                    }
+
+                    if (link.tagName === 'A' && link.parentElement.tagName !== 'NAV' && !link.classList.contains('nav-link')) {
+                        // For sidebar style active
+                        link.classList.add('bg-primary-container', 'dark:bg-primary', 'text-on-primary-container', 'dark:text-on-primary');
+                    }
+                } else {
+                    if (link.classList.contains('desktop-nav-link')) {
+                        link.classList.add('pb-[6px]');
+                    }
+                }
+            }
+        });
+
+        // 5. Smooth Button & Nav Link Tactile Interactions (Scale)
+        const interactiveElements = document.querySelectorAll('button, .orbit-icon, .nav-link, aside nav a, #lmLinks a');
+        interactiveElements.forEach(el => {
+            el.style.transition = 'transform 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease';
+
+            el.addEventListener('mouseenter', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+
+            el.addEventListener('mouseleave', () => {
+                el.style.transform = 'scale(1)';
+            });
+
+            el.addEventListener('mousedown', () => {
+                el.style.transform = 'scale(0.97)';
+            });
+
+            el.addEventListener('mouseup', () => {
+                el.style.transform = 'scale(1.04)';
+            });
+        });
+
+        // 7. Smooth Entry Reveal Transitions
+        const observerOptions = {
+            threshold: 0.05,
+            rootMargin: '0px 0px -50px 0px'
+        };
+
+        const revealObserver = new IntersectionObserver((entries, observer) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.style.opacity = '1';
+                    entry.target.style.transform = 'translateY(0px)';
+                    observer.unobserve(entry.target);
+                }
+            });
+        }, observerOptions);
+
+        const scrollSections = document.querySelectorAll('section');
+        scrollSections.forEach(sec => {
+            if (sec.classList.contains('hero-gradient') || sec.closest('header') || sec.closest('footer') || sec.closest('aside')) return;
+            sec.style.opacity = '0';
+            sec.style.transform = 'translateY(25px)';
+            sec.style.transition = 'opacity 0.8s cubic-bezier(0.25, 1, 0.5, 1), transform 0.8s cubic-bezier(0.25, 1, 0.5, 1)';
+            revealObserver.observe(sec);
+        });
+    });
+
+    // 5. Global State Accessors
+    window.KP_State = {
+        getAppointments: () => JSON.parse(localStorage.getItem('kp_appointments')),
+        addAppointment: (apt) => {
+            const list = JSON.parse(localStorage.getItem('kp_appointments'));
+            apt.id = 'apt-' + Date.now();
+            list.push(apt);
+            localStorage.setItem('kp_appointments', JSON.stringify(list));
+            // Increment savings slightly upon booking
+            const currentSavings = parseFloat(localStorage.getItem('kp_savings'));
+            localStorage.setItem('kp_savings', (currentSavings + 15.00).toFixed(2));
+        },
+        getPastVisits: () => JSON.parse(localStorage.getItem('kp_past_visits')),
+        getMembership: () => localStorage.getItem('kp_membership'),
+        setMembership: (tier) => {
+            localStorage.setItem('kp_membership', tier);
+            if (tier === 'Pro') {
+                localStorage.setItem('kp_savings', '432.50');
+            } else if (tier === 'Elite') {
+                localStorage.setItem('kp_savings', '850.00');
+            } else {
+                localStorage.setItem('kp_savings', '120.00');
+            }
+        },
+        getSavings: () => localStorage.getItem('kp_savings')
+    };
+})();
+
+</script>
+</body></html>
